@@ -1,0 +1,26 @@
+# Altivia
+
+> Altivia Oy is a software consultancy in Finland. It deploys AI, builds mobile and web apps, modernises existing systems, and delivers blockchain integrations and automation. Altivia also designs, builds and runs its own products: three mobile apps on the App Store and Google Play, and a web app on Solana.
+
+- Company: Altivia Oy, Finnish Business ID 3548452-7
+- Contact: contact@altivia.fi
+- Website: https://altivia.fi/
+
+## Services
+
+- [Services](https://altivia.fi/#services): AI deployments (assistants that answer from a company's own documents and data, AI features in apps, automated workflows on models such as Claude and GPT), mobile apps for iPhone and Android from one codebase, web applications and their back ends, modernisation of older systems, blockchain and Web3 integrations on Sui and Solana, automation and bots, and technical consulting.
+- [How we work](https://altivia.fi/#process): discover, design and build in short iterations, launch (including App Store and Google Play submission), then support.
+
+## Projects
+
+- [Projects overview](https://altivia.fi/projects/): products Altivia has built and launched.
+- [Stoke: Interval Timer](https://altivia.fi/stoke/): an interval timer for home training (HIIT, circuits, interval strength, yoga, mobility) on iPhone and Android, with cues that keep playing when the phone is locked and a lock-screen countdown. [App Store](https://apps.apple.com/app/id6833482156), [Google Play](https://play.google.com/store/apps/details?id=fi.altivia.stoke).
+- [Fernhum](https://altivia.fi/fernhum/): timed sound sessions for sleep, naps, deep work and winding down on iPhone and Android, where the sound changes as the session goes on. [App Store](https://apps.apple.com/app/id6838479893), [Google Play](https://play.google.com/store/apps/details?id=fi.altivia.fernhum).
+- [Fernhum Pets](https://altivia.fi/fernhum-pets/): calming music and sound for dogs and cats on iPhone and Android, with gradual Sound Training for fireworks, thunder and the doorbell. [App Store](https://apps.apple.com/app/id6837858831), [Google Play](https://play.google.com/store/apps/details?id=fi.altivia.fernhum.pets).
+- [Thaw](https://thaw.fi/): token vesting on Solana, built on Jupiter's audited Lock program.
+
+## Optional
+
+- [Stoke privacy policy](https://altivia.fi/stoke/privacy/) and [terms of use](https://altivia.fi/stoke/terms/)
+- [Fernhum privacy policy](https://altivia.fi/fernhum/privacy/) and [terms of use](https://altivia.fi/fernhum/terms/)
+- [Fernhum Pets privacy policy](https://altivia.fi/fernhum-pets/privacy/) and [terms of use](https://altivia.fi/fernhum-pets/terms/)
