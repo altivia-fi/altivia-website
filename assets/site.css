@@ -178,6 +178,12 @@ h2 {
   margin-top: 28px;
 }
 
+.follow {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .badge {
   border: 1px solid var(--border);
   background: var(--surface);
