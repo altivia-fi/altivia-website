@@ -696,16 +696,57 @@ footer a {
   margin: 0;
 }
 
-.nav a.lang {
-  font-weight: 500;
+/* Language switch: a small outlined toggle, set apart from the menu. */
+.top .nav {
+  margin-left: auto;
 }
 
-@media (max-width: 860px) {
+.nav a {
+  white-space: nowrap;
+}
+
+.lang-switch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lang-switch a,
+.lang-switch span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+}
+
+.lang-switch [aria-current] {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+
+@media (max-width: 1060px) {
   .nav {
     gap: 18px;
   }
+}
 
-  .nav a.lang {
+@media (max-width: 860px) {
+  .nav a[href='/'],
+  .nav a[href='/partners/'] {
     display: none;
   }
 }
@@ -714,6 +755,28 @@ footer a {
   .nav a:not(.button):not([href='/projects/']) {
     display: none;
   }
+
+  .top .wrap {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav a[href='/projects/'] {
+    display: none;
+  }
+
+  .nav .button {
+    padding: 8px 14px;
+  }
+
+  .lang-switch a,
+  .lang-switch span {
+    padding: 4px 7px;
+  }
+}
+
+@media (max-width: 720px) {
 
   .hero {
     padding: 56px 0 48px;
@@ -856,4 +919,10 @@ footer a {
   color: var(--muted);
   font-size: 14px;
   margin: 24px 0 0;
+}
+
+@media (max-width: 360px) {
+  .top .logo span {
+    display: none;
+  }
 }
