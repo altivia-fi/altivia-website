@@ -326,9 +326,13 @@
     </footer>
 
     <script>
-      // Outreach links carry ?ref=<code>; add it to the email subject so replies show which message they came from.
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
       (function () {
         var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
         if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
         document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
           a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
