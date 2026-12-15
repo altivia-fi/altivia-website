@@ -634,6 +634,82 @@ footer a {
   color: var(--muted);
 }
 
+/* Private AI pages */
+
+.grid.three {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.card > .tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-ink);
+  background: var(--blue-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.checks.fit {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 14px 32px;
+}
+
+.checks.fit li {
+  font-size: 17px;
+}
+
+.steps .price {
+  color: var(--blue-ink);
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.faq {
+  display: grid;
+  gap: 12px;
+  max-width: 46em;
+}
+
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.faq details[open] summary {
+  margin-bottom: 10px;
+}
+
+.faq details p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.nav a.lang {
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .nav {
+    gap: 18px;
+  }
+
+  .nav a.lang {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .nav a:not(.button):not([href='/projects/']) {
     display: none;
@@ -680,4 +756,37 @@ footer a {
     font-size: 26px;
     min-width: 1ch;
   }
+}
+
+.card p.card-link {
+  margin-top: 12px;
+}
+
+.card-link a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Four-up rows (Private AI features and pilot steps): 4, then 2, then 1 column, never 3 + 1. */
+.grid.four,
+.steps.priced {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1060px) {
+  .grid.four,
+  .steps.priced {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid.four,
+  .steps.priced {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nav .button {
+  white-space: nowrap;
 }
