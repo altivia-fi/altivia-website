@@ -116,7 +116,8 @@ a {
   color: var(--text);
 }
 
-.nav a.button {
+.top .header-cta {
+  flex: none;
   color: #fff;
 }
 
@@ -143,7 +144,7 @@ a {
   border: 1px solid var(--border);
 }
 
-.nav .button {
+.top .button {
   padding: 9px 18px;
   font-size: 15px;
 }
@@ -697,14 +698,6 @@ footer a {
 }
 
 /* Language switch: a small outlined toggle, set apart from the menu. */
-.top .nav {
-  margin-left: auto;
-}
-
-.nav a {
-  white-space: nowrap;
-}
-
 .lang-switch {
   display: flex;
   flex: none;
@@ -738,35 +731,110 @@ footer a {
   color: var(--blue-ink);
 }
 
+/* Menu: inline on wide screens, a dropdown behind the menu button on small ones. */
+.nav a {
+  white-space: nowrap;
+}
+
+.nav[popover] {
+  position: static;
+  inset: auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  color: inherit;
+  background: none;
+}
+
+.menu-toggle {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.menu-toggle .close,
+.top:has(.nav:popover-open) .menu-toggle .bars {
+  display: none;
+}
+
+.top:has(.nav:popover-open) .menu-toggle .close {
+  display: inline;
+}
+
 @media (max-width: 1060px) {
   .nav {
     gap: 18px;
   }
 }
 
-@media (max-width: 860px) {
-  .nav a[href='/'],
-  .nav a[href='/partners/'] {
+@media (max-width: 1020px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .top .header-cta {
+    margin-left: auto;
+  }
+
+  .nav[popover]:not(:popover-open) {
     display: none;
+  }
+
+  .nav[popover]:popover-open {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 0.12);
+  }
+
+  .nav[popover]:popover-open a {
+    padding: 14px 4px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav[popover]:popover-open a:last-child {
+    border-bottom: 0;
   }
 }
 
 @media (max-width: 720px) {
-  .nav a:not(.button):not([href='/projects/']) {
-    display: none;
-  }
-
   .top .wrap {
-    gap: 12px;
+    gap: 10px;
   }
 }
 
-@media (max-width: 480px) {
-  .nav a[href='/projects/'] {
-    display: none;
-  }
-
-  .nav .button {
+@media (max-width: 420px) {
+  .top .button {
     padding: 8px 14px;
   }
 
@@ -776,8 +844,13 @@ footer a {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 440px) {
+  .top .logo span {
+    display: none;
+  }
+}
 
+@media (max-width: 720px) {
   .hero {
     padding: 56px 0 48px;
   }
@@ -850,7 +923,7 @@ footer a {
   }
 }
 
-.nav .button {
+.top .button {
   white-space: nowrap;
 }
 
@@ -922,7 +995,11 @@ footer a {
 }
 
 @media (max-width: 360px) {
-  .top .logo span {
-    display: none;
+  .top .wrap {
+    gap: 6px;
+  }
+
+  .top .button {
+    padding: 8px 12px;
   }
 }

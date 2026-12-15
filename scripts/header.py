@@ -27,6 +27,7 @@ NAV = [
     ("projects", "Projects", "/projects/", "Projektit", "/projects/"),
 ]
 CONTACT = {"en": "Contact", "fi": "Ota yhteyttä"}
+MENU_LABEL = {"en": "Menu", "fi": "Valikko"}
 LOGO_LABEL = {"en": "Altivia home", "fi": "Altivia, etusivu"}
 NAV_LABEL = {"en": "Main", "fi": "Päävalikko"}
 
@@ -61,7 +62,6 @@ def render(path, source):
         label, href = (en_label, en_href) if lang == "en" else (fi_label, fi_href)
         attr = ' aria-current="page"' if key == current else ""
         links.append(f'          <a href="{href}"{attr}>{html.escape(label)}</a>')
-    links.append(f'          <a class="button" href="{contact}">{CONTACT[lang]}</a>')
 
     def lang_item(code, href):
         name = "In English" if code == "en" else "Suomeksi"
@@ -81,13 +81,18 @@ def render(path, source):
             '          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />',
             "          <span>ALTIVIA</span>",
             "        </a>",
-            f'        <nav class="nav" aria-label="{NAV_LABEL[lang]}">',
+            # On small screens the menu becomes a popover opened by the menu button (no JavaScript needed).
+            f'        <nav class="nav" id="site-menu" popover aria-label="{NAV_LABEL[lang]}">',
             *links,
             "        </nav>",
+            f'        <a class="button header-cta" href="{contact}">{CONTACT[lang]}</a>',
             '        <div class="lang-switch" role="group" aria-label="Language / Kieli">',
             f"          {lang_item('en', en_href)}",
             f"          {lang_item('fi', fi_href)}",
             "        </div>",
+            f'        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="{MENU_LABEL[lang]}">',
+            '          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>',
+            "        </button>",
             "      </div>",
             "    </header>",
             f"    {HEADER_END}",

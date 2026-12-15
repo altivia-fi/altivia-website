@@ -67,18 +67,21 @@
           <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
           <span>ALTIVIA</span>
         </a>
-        <nav class="nav" aria-label="Päävalikko">
+        <nav class="nav" id="site-menu" popover aria-label="Päävalikko">
           <a href="/">Etusivu</a>
           <a href="/fi/palvelut/">Palvelut</a>
           <a href="/partners/">Kumppaneille</a>
           <a href="/fi/tekoaly/" aria-current="page">Yksityinen tekoäly</a>
           <a href="/projects/">Projektit</a>
-          <a class="button" href="#contact">Ota yhteyttä</a>
         </nav>
+        <a class="button header-cta" href="#contact">Ota yhteyttä</a>
         <div class="lang-switch" role="group" aria-label="Language / Kieli">
           <a href="/private-ai/" hreflang="en" lang="en" title="In English" aria-label="In English">EN</a>
           <span lang="fi" aria-current="true" title="Suomeksi">FI</span>
         </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Valikko">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
     </header>
     <!-- HEADER_END -->
