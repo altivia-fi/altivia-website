@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://altivia.fi/</loc></url>
+  <url><loc>https://altivia.fi/services/</loc></url>
+  <url><loc>https://altivia.fi/fi/palvelut/</loc></url>
   <url><loc>https://altivia.fi/private-ai/</loc></url>
   <url><loc>https://altivia.fi/fi/tekoaly/</loc></url>
   <url><loc>https://altivia.fi/projects/</loc></url>
