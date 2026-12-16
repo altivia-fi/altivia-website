@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building a workout timer that keeps working on a locked phone: lessons from Stoke · Altivia</title>
+    <link rel="canonical" href="https://altivia.fi/blog/lock-screen-timer-react-native/" />
+    <meta name="description" content="An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen." />
+    <meta name="theme-color" content="#0080c3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Altivia" />
+    <meta property="og:url" content="https://altivia.fi/blog/lock-screen-timer-react-native/" />
+    <meta property="og:title" content="Building a workout timer that keeps working on a locked phone: lessons from Stoke · Altivia" />
+    <meta property="og:description" content="An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen." />
+    <meta property="og:image" content="https://altivia.fi/assets/og/blog/lock-screen-timer-react-native.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A phone lock screen showing a workout countdown for the current interval, with sound-wave icons for audio cues and labels for the iPhone Live Activity and the Android ongoing notification." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-16" />
+    <meta property="article:section" content="Engineering" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://altivia.fi/blog/lock-screen-timer-react-native/#article",
+      "mainEntityOfPage": "https://altivia.fi/blog/lock-screen-timer-react-native/",
+      "headline": "Building a workout timer that keeps working on a locked phone: lessons from Stoke",
+      "description": "An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen.",
+      "image": [
+        "https://altivia.fi/assets/og/blog/lock-screen-timer-react-native.png",
+        "https://altivia.fi/assets/blog/lock-screen-timer-react-native.svg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Engineering",
+      "keywords": "React Native background timer, Expo Live Activity, iOS background audio, Android foreground service, lock screen countdown, workout timer app, ActivityKit",
+      "wordCount": 1100,
+      "author": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://altivia.fi/assets/icons-512.png"
+        }
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://altivia.fi/blog/#blog",
+        "name": "Altivia blog",
+        "url": "https://altivia.fi/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://altivia.fi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://altivia.fi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building a workout timer that keeps working on a locked phone: lessons from Stoke",
+          "item": "https://altivia.fi/blog/lock-screen-timer-react-native/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does setInterval stop working when the phone is locked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both iOS and Android suspend or throttle apps that move to the background to save battery. Your JavaScript stops running, so timers don't fire. An app needs a platform-approved reason to keep running, such as playing audio, and should calculate time from timestamps rather than counting ticks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a React Native or Expo app show a Live Activity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but the Live Activity itself is a widget extension written in Swift and SwiftUI with ActivityKit. In an Expo app you add it with a config plugin and start, update and end it from JavaScript through a native module."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the lock-screen countdown keep ticking without the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On iOS, a Live Activity can show a timer that counts down to a date by itself, so the app only needs to update it when the interval changes. On Android, an ongoing notification can use a countdown chronometer for the same effect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Altivia build an app like this for us?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We build iPhone and Android apps from one React Native codebase, including native features like Live Activities, background audio and in-app subscriptions, and take them through App Store and Google Play review."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/altivia-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Altivia blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/altivia.css" />
+  </head>
+  <body>
+    <!-- HEADER_START: generated by scripts/header.py, edit it there -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Altivia home">
+          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
+          <span>ALTIVIA</span>
+        </a>
+        <nav class="nav" id="site-menu" popover aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/partners/">Partners</a>
+          <a href="/private-ai/">Private AI</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+        </nav>
+        <a class="button header-cta" href="/#contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language / Kieli">
+          <span lang="en" aria-current="true" title="In English">EN</span>
+          <a href="/fi/palvelut/" hreflang="fi" lang="fi" title="Suomeksi" aria-label="Suomeksi">FI</a>
+        </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- HEADER_END -->
+
+    <main>
+      <article>
+        <div class="hero compact post-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <p class="eyebrow">Engineering</p>
+            <h1>Building a workout timer that keeps working on a locked phone: lessons from Stoke</h1>
+            <p class="lead">An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen.</p>
+            <p class="post-meta">
+              <span>By the Altivia team</span>
+              <span><time datetime="2026-12-16">16 December 2026</time></span>
+              <span>5 min read</span>
+            </p>
+          </div>
+        </div>
+
+        <figure class="post-figure">
+          <img src="/assets/blog/lock-screen-timer-react-native.svg" alt="A phone lock screen showing a workout countdown for the current interval, with sound-wave icons for audio cues and labels for the iPhone Live Activity and the Android ongoing notification." width="1200" height="630" />
+        </figure>
+
+        <div class="prose">
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>When the phone locks, your JavaScript timers stop. Never count ticks; compute the schedule from timestamps.</li>
+    <li>A workout timer that plays audible cues has a legitimate reason to run in the background, but you have to set up the audio session properly.</li>
+    <li>The lock-screen countdown can tick by itself (a Live Activity on iPhone, a chronometer notification on Android); the app only updates it when the interval changes.</li>
+  </ul>
+</div>
+
+<p>
+  <a href="/stoke/">Stoke</a> is our interval timer for home training: HIIT, circuits, yoga and mobility. The core
+  is a list of intervals and a clock, which sounds like a weekend project. The hard part is that people start a
+  workout and lock their phone, and the timer has to keep beeping on time, through other apps' music, and show the
+  countdown on the lock screen. Here's what that takes in a React Native and Expo app.
+</p>
+
+<h2>Problem 1: the phone stops your code</h2>
+<p>
+  To save battery, iOS suspends apps shortly after they go to the background, and Android throttles them more and
+  more the longer the screen is off. A <code>setInterval</code> that counts down a second at a time simply stops,
+  and when the app comes back, the timer is wherever it was when it stopped.
+</p>
+<p>
+  The first fix costs nothing: <strong>don't count ticks</strong>. When a workout starts, compute when every
+  interval begins and ends as absolute timestamps. Whenever the app runs, it asks "what time is it, and where does
+  that put us in the plan?". The display can then never drift, even if the app was paused, and pausing a workout
+  just means shifting the remaining timestamps.
+</p>
+
+<h2>Problem 2: cues have to play on time with the screen locked</h2>
+<p>
+  Correct timestamps don't help if no code runs at the moment a cue is due. On iOS, an app is allowed to keep running
+  in the background while it plays audio, if it declares the audio background mode. A workout timer that plays
+  audible cues is exactly the kind of app this is meant for. App Review rejects apps that use it as a trick to stay
+  awake without playing anything.
+</p>
+<p>A few things matter in practice:</p>
+<ul>
+  <li><strong>The audio session category.</strong> It must be set to keep playing when the screen locks and with the silent switch on, if that's what the user wants, and set to <em>mix with</em> or briefly <em>duck</em> other audio, so the user's music keeps playing and the cue sits on top.</li>
+  <li><strong>Keep the session alive for the whole workout</strong>, not only during each beep, so the app isn't suspended between cues.</li>
+  <li><strong>Handle interruptions.</strong> A phone call or a voice message pauses your audio session. Listen for the interruption ending and resume, or the rest of the workout is silent.</li>
+  <li><strong>Preload sounds.</strong> Decoding a file at the moment a cue is due adds latency you can hear.</li>
+</ul>
+<p>
+  On Android, the equivalent is a <em>foreground service</em>: a declared, visible piece of the app that the system
+  lets keep running, which must show an ongoing notification. Recent Android versions require the service to
+  declare its type, such as media playback, and the permission that goes with it.
+</p>
+
+<h2>Problem 3: the countdown on the lock screen</h2>
+<p>
+  On iPhone, the lock-screen countdown is a <strong>Live Activity</strong>. It's built with ActivityKit as a widget
+  extension in Swift and SwiftUI. That's native code, so in an Expo app it's added with a config plugin and
+  controlled from JavaScript through a small native module that starts, updates and ends the activity.
+</p>
+<p>
+  The key detail: a Live Activity can display a timer that counts down to a given date <em>on its own</em>. The app
+  doesn't need to push an update every second, which it couldn't do reliably anyway. It sends one update when each
+  interval starts, with the interval's name and end time, and the system animates the rest. The same activity
+  shows in the Dynamic Island on phones that have one.
+</p>
+<p>
+  On Android, the foreground service's ongoing notification does the same job. A notification can show a
+  chronometer counting down to a time, so again the app updates it once per interval, not once per second.
+</p>
+
+<h2>Problem 4: testing what the simulator won't show you</h2>
+<p>
+  Background behaviour is where simulators and real devices differ most. What we test on real phones, every
+  release:
+</p>
+<ul>
+  <li>A full 30-minute workout with the screen locked from the start, checking cue timing at the end.</li>
+  <li>Music from another app playing throughout.</li>
+  <li>A phone call in the middle.</li>
+  <li>Low Power Mode on iPhone, and battery optimisation on Android, including manufacturers known for aggressive battery saving.</li>
+  <li>Bluetooth headphones connecting and disconnecting mid-workout.</li>
+</ul>
+
+<h2>Why it was worth doing in React Native</h2>
+<p>
+  Almost all of Stoke, including workouts, the editor, history, trends and subscriptions, is shared code for iPhone and
+  Android. The native parts are small and well-contained: the Live Activity, the Android service, and audio
+  configuration. That split, a shared app with a thin native layer where the platform demands it, is how we build
+  apps for clients too. The same approach powers the background audio in <a href="/fernhum/">Fernhum</a> and <a
+  href="/fernhum-pets/">Fernhum Pets</a>.
+</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Why does setInterval stop working when the phone is locked?</summary>
+            <p>Both iOS and Android suspend or throttle apps that move to the background to save battery. Your JavaScript stops running, so timers don't fire. An app needs a platform-approved reason to keep running, such as playing audio, and should calculate time from timestamps rather than counting ticks.</p>
+          </details>
+          <details>
+            <summary>Can a React Native or Expo app show a Live Activity?</summary>
+            <p>Yes, but the Live Activity itself is a widget extension written in Swift and SwiftUI with ActivityKit. In an Expo app you add it with a config plugin and start, update and end it from JavaScript through a native module.</p>
+          </details>
+          <details>
+            <summary>How does the lock-screen countdown keep ticking without the app?</summary>
+            <p>On iOS, a Live Activity can show a timer that counts down to a date by itself, so the app only needs to update it when the interval changes. On Android, an ongoing notification can use a countdown chronometer for the same effect.</p>
+          </details>
+          <details>
+            <summary>Can Altivia build an app like this for us?</summary>
+            <p>Yes. We build iPhone and Android apps from one React Native codebase, including native features like Live Activities, background audio and in-app subscriptions, and take them through App Store and Google Play review.</p>
+          </details>
+        </div>
+        </div>
+      </article>
+
+      <aside class="post-cta">
+        <div class="card">
+          <h2>Building an app that needs native features?</h2>
+          <p>Lock-screen widgets, background audio, subscriptions and store releases are what we do for our own apps, and for clients.</p>
+          <a class="button" href="/projects/">See our projects</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Keep reading</p>
+          <h2>More from the blog</h2>
+          <div class="post-grid">
+            <a class="card post-card" href="/blog/ai-built-app-wont-deploy/">
+              <img src="/assets/blog/ai-built-app-wont-deploy.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</h3>
+                <p>It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</p>
+                <span class="more">Read article · 6 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/ai-built-app-launch-security-checklist/">
+              <img src="/assets/blog/ai-built-app-launch-security-checklist.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Before you launch an app built with AI: a 12-point security checklist</h3>
+                <p>AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/chatgpt-confidential-documents/">
+              <img src="/assets/blog/chatgpt-confidential-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</h3>
+                <p>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Altivia Oy</span>
+        <span>Business ID 3548452-7 · <a href="mailto:contact@altivia.fi">contact@altivia.fi</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/fi/palvelut/" hreflang="fi" lang="fi">Suomeksi</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
+      (function () {
+        var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
+        if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+          a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
+        });
+      })();
+    </script>
+  </body>
+</html>

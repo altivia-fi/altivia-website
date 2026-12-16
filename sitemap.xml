@@ -19,4 +19,17 @@
   <url><loc>https://altivia.fi/stoke/privacy/</loc></url>
   <url><loc>https://altivia.fi/stoke/terms/</loc></url>
   <url><loc>https://altivia.fi/stoke/delete-data/</loc></url>
+  <!-- BLOG_START -->
+  <url><loc>https://altivia.fi/blog/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/ai-built-app-wont-deploy/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/ai-built-app-launch-security-checklist/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/chatgpt-confidential-documents/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/how-ai-answers-from-your-documents/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/office-tasks-to-automate/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/build-a-pc-yourself-or-pay/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/new-computer-setup-checklist/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/prototype-to-production-for-agencies/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://altivia.fi/blog/lock-screen-timer-react-native/</loc><lastmod>2026-12-16</lastmod></url>
+  <!-- BLOG_END -->
 </urlset>

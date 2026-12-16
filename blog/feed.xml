@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Altivia blog</title>
+    <link>https://altivia.fi/blog/</link>
+    <atom:link href="https://altivia.fi/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical guides on AI, apps and automation from Altivia, a software consultancy in Finland.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 15 Dec 2026 22:15:32 +0000</lastBuildDate>
+    <item>
+      <title>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</title>
+      <link>https://altivia.fi/blog/ai-built-app-wont-deploy/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/ai-built-app-wont-deploy/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>App rescue</category>
+      <description>It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</description>
+    </item>
+    <item>
+      <title>Before you launch an app built with AI: a 12-point security checklist</title>
+      <link>https://altivia.fi/blog/ai-built-app-launch-security-checklist/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/ai-built-app-launch-security-checklist/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>App rescue</category>
+      <description>AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking.</description>
+    </item>
+    <item>
+      <title>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</title>
+      <link>https://altivia.fi/blog/chatgpt-confidential-documents/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/chatgpt-confidential-documents/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Private AI</category>
+      <description>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</description>
+    </item>
+    <item>
+      <title>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon)</title>
+      <link>https://altivia.fi/blog/how-ai-answers-from-your-documents/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/how-ai-answers-from-your-documents/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Private AI</category>
+      <description>Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.</description>
+    </item>
+    <item>
+      <title>EU cloud or your own server? Choosing where your company&#x27;s AI runs</title>
+      <link>https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Private AI</category>
+      <description>A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose.</description>
+    </item>
+    <item>
+      <title>Seven office tasks a small business can automate, and how to tell if it&#x27;s worth it</title>
+      <link>https://altivia.fi/blog/office-tasks-to-automate/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/office-tasks-to-automate/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Automation</category>
+      <description>Invoices typed in by hand, the same customer emails every day, reports copied between systems. Seven tasks small businesses automate most often, the tools that do it, and a simple sum for whether it pays.</description>
+    </item>
+    <item>
+      <title>Building a gaming or work PC: do it yourself or pay for a build?</title>
+      <link>https://altivia.fi/blog/build-a-pc-yourself-or-pay/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/build-a-pc-yourself-or-pay/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>PCs</category>
+      <description>Building a PC is a great project, and it&#x27;s also an afternoon of risk if you&#x27;ve never done it. What a proper build involves, the mistakes we see most, and when paying someone is the better deal.</description>
+    </item>
+    <item>
+      <title>New computer? A setup checklist so nothing gets lost moving from the old one</title>
+      <link>https://altivia.fi/blog/new-computer-setup-checklist/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/new-computer-setup-checklist/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>PCs</category>
+      <description>Files, passwords, email, licences and the printer: a step-by-step checklist for moving from an old Windows PC or Mac to a new one, and the things people most often find missing a week later.</description>
+    </item>
+    <item>
+      <title>From AI prototype to production: what agencies should hand to an engineering partner</title>
+      <link>https://altivia.fi/blog/prototype-to-production-for-agencies/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/prototype-to-production-for-agencies/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Partners</category>
+      <description>AI tools let agencies demo a working app in days. Getting it to production is a different job. Where prototypes usually fall short, which parts to keep in-house, and how a white-label engineering partnership works.</description>
+    </item>
+    <item>
+      <title>Building a workout timer that keeps working on a locked phone: lessons from Stoke</title>
+      <link>https://altivia.fi/blog/lock-screen-timer-react-native/</link>
+      <guid isPermaLink="true">https://altivia.fi/blog/lock-screen-timer-react-native/</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0000</pubDate>
+      <category>Engineering</category>
+      <description>An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen.</description>
+    </item>
+  </channel>
+</rss>

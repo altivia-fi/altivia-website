@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "Building a workout timer that keeps working on a locked phone: lessons from Stoke",
+  "short": "A timer that works on a locked phone",
+  "description": "An interval timer is simple until the screen locks. What iOS and Android do to apps in the background, and what it takes in React Native and Expo to keep audio cues on time and a countdown on the lock screen.",
+  "summary": "Engineering lessons from building Stoke, Altivia's interval timer app in React Native and Expo: why JavaScript timers stop when the phone locks, scheduling from timestamps instead of counting ticks, iOS background audio and audio session settings, a Live Activity countdown on the iPhone lock screen with ActivityKit, an Android foreground service with an ongoing countdown notification, and testing on real devices with battery optimisation.",
+  "date": "2026-12-16",
+  "tag": "Engineering",
+  "keywords": ["React Native background timer", "Expo Live Activity", "iOS background audio", "Android foreground service", "lock screen countdown", "workout timer app", "ActivityKit"],
+  "image_alt": "A phone lock screen showing a workout countdown for the current interval, with sound-wave icons for audio cues and labels for the iPhone Live Activity and the Android ongoing notification.",
+  "faq": [
+    ["Why does setInterval stop working when the phone is locked?", "Both iOS and Android suspend or throttle apps that move to the background to save battery. Your JavaScript stops running, so timers don't fire. An app needs a platform-approved reason to keep running, such as playing audio, and should calculate time from timestamps rather than counting ticks."],
+    ["Can a React Native or Expo app show a Live Activity?", "Yes, but the Live Activity itself is a widget extension written in Swift and SwiftUI with ActivityKit. In an Expo app you add it with a config plugin and start, update and end it from JavaScript through a native module."],
+    ["How does the lock-screen countdown keep ticking without the app?", "On iOS, a Live Activity can show a timer that counts down to a date by itself, so the app only needs to update it when the interval changes. On Android, an ongoing notification can use a countdown chronometer for the same effect."],
+    ["Can Altivia build an app like this for us?", "Yes. We build iPhone and Android apps from one React Native codebase, including native features like Live Activities, background audio and in-app subscriptions, and take them through App Store and Google Play review."]
+  ],
+  "cta": {
+    "title": "Building an app that needs native features?",
+    "text": "Lock-screen widgets, background audio, subscriptions and store releases are what we do for our own apps, and for clients.",
+    "href": "/projects/",
+    "label": "See our projects"
+  }
+}
+-->
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>When the phone locks, your JavaScript timers stop. Never count ticks; compute the schedule from timestamps.</li>
+    <li>A workout timer that plays audible cues has a legitimate reason to run in the background, but you have to set up the audio session properly.</li>
+    <li>The lock-screen countdown can tick by itself (a Live Activity on iPhone, a chronometer notification on Android); the app only updates it when the interval changes.</li>
+  </ul>
+</div>
+
+<p>
+  <a href="/stoke/">Stoke</a> is our interval timer for home training: HIIT, circuits, yoga and mobility. The core
+  is a list of intervals and a clock, which sounds like a weekend project. The hard part is that people start a
+  workout and lock their phone, and the timer has to keep beeping on time, through other apps' music, and show the
+  countdown on the lock screen. Here's what that takes in a React Native and Expo app.
+</p>
+
+<h2>Problem 1: the phone stops your code</h2>
+<p>
+  To save battery, iOS suspends apps shortly after they go to the background, and Android throttles them more and
+  more the longer the screen is off. A <code>setInterval</code> that counts down a second at a time simply stops,
+  and when the app comes back, the timer is wherever it was when it stopped.
+</p>
+<p>
+  The first fix costs nothing: <strong>don't count ticks</strong>. When a workout starts, compute when every
+  interval begins and ends as absolute timestamps. Whenever the app runs, it asks "what time is it, and where does
+  that put us in the plan?". The display can then never drift, even if the app was paused, and pausing a workout
+  just means shifting the remaining timestamps.
+</p>
+
+<h2>Problem 2: cues have to play on time with the screen locked</h2>
+<p>
+  Correct timestamps don't help if no code runs at the moment a cue is due. On iOS, an app is allowed to keep running
+  in the background while it plays audio, if it declares the audio background mode. A workout timer that plays
+  audible cues is exactly the kind of app this is meant for. App Review rejects apps that use it as a trick to stay
+  awake without playing anything.
+</p>
+<p>A few things matter in practice:</p>
+<ul>
+  <li><strong>The audio session category.</strong> It must be set to keep playing when the screen locks and with the silent switch on, if that's what the user wants, and set to <em>mix with</em> or briefly <em>duck</em> other audio, so the user's music keeps playing and the cue sits on top.</li>
+  <li><strong>Keep the session alive for the whole workout</strong>, not only during each beep, so the app isn't suspended between cues.</li>
+  <li><strong>Handle interruptions.</strong> A phone call or a voice message pauses your audio session. Listen for the interruption ending and resume, or the rest of the workout is silent.</li>
+  <li><strong>Preload sounds.</strong> Decoding a file at the moment a cue is due adds latency you can hear.</li>
+</ul>
+<p>
+  On Android, the equivalent is a <em>foreground service</em>: a declared, visible piece of the app that the system
+  lets keep running, which must show an ongoing notification. Recent Android versions require the service to
+  declare its type, such as media playback, and the permission that goes with it.
+</p>
+
+<h2>Problem 3: the countdown on the lock screen</h2>
+<p>
+  On iPhone, the lock-screen countdown is a <strong>Live Activity</strong>. It's built with ActivityKit as a widget
+  extension in Swift and SwiftUI. That's native code, so in an Expo app it's added with a config plugin and
+  controlled from JavaScript through a small native module that starts, updates and ends the activity.
+</p>
+<p>
+  The key detail: a Live Activity can display a timer that counts down to a given date <em>on its own</em>. The app
+  doesn't need to push an update every second, which it couldn't do reliably anyway. It sends one update when each
+  interval starts, with the interval's name and end time, and the system animates the rest. The same activity
+  shows in the Dynamic Island on phones that have one.
+</p>
+<p>
+  On Android, the foreground service's ongoing notification does the same job. A notification can show a
+  chronometer counting down to a time, so again the app updates it once per interval, not once per second.
+</p>
+
+<h2>Problem 4: testing what the simulator won't show you</h2>
+<p>
+  Background behaviour is where simulators and real devices differ most. What we test on real phones, every
+  release:
+</p>
+<ul>
+  <li>A full 30-minute workout with the screen locked from the start, checking cue timing at the end.</li>
+  <li>Music from another app playing throughout.</li>
+  <li>A phone call in the middle.</li>
+  <li>Low Power Mode on iPhone, and battery optimisation on Android, including manufacturers known for aggressive battery saving.</li>
+  <li>Bluetooth headphones connecting and disconnecting mid-workout.</li>
+</ul>
+
+<h2>Why it was worth doing in React Native</h2>
+<p>
+  Almost all of Stoke, including workouts, the editor, history, trends and subscriptions, is shared code for iPhone and
+  Android. The native parts are small and well-contained: the Live Activity, the Android service, and audio
+  configuration. That split, a shared app with a thin native layer where the platform demands it, is how we build
+  apps for clients too. The same approach powers the background audio in <a href="/fernhum/">Fernhum</a> and <a
+  href="/fernhum-pets/">Fernhum Pets</a>.
+</p>

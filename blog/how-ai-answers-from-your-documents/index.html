@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon) · Altivia</title>
+    <link rel="canonical" href="https://altivia.fi/blog/how-ai-answers-from-your-documents/" />
+    <meta name="description" content="Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well." />
+    <meta name="theme-color" content="#0080c3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Altivia" />
+    <meta property="og:url" content="https://altivia.fi/blog/how-ai-answers-from-your-documents/" />
+    <meta property="og:title" content="How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon) · Altivia" />
+    <meta property="og:description" content="Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well." />
+    <meta property="og:image" content="https://altivia.fi/assets/og/blog/how-ai-answers-from-your-documents.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flow diagram of retrieval-augmented generation: company documents are split into passages and indexed; a question searches the index, the best passages pass a permission check, and the language model writes an answer citing document and page." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-16" />
+    <meta property="article:section" content="Private AI" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://altivia.fi/blog/how-ai-answers-from-your-documents/#article",
+      "mainEntityOfPage": "https://altivia.fi/blog/how-ai-answers-from-your-documents/",
+      "headline": "How an AI assistant answers from your company's documents (RAG, explained without jargon)",
+      "description": "Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.",
+      "image": [
+        "https://altivia.fi/assets/og/blog/how-ai-answers-from-your-documents.png",
+        "https://altivia.fi/assets/blog/how-ai-answers-from-your-documents.svg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Private AI",
+      "keywords": "RAG explained, retrieval augmented generation, AI on company documents, enterprise search AI, AI assistant with sources, vector search",
+      "wordCount": 880,
+      "author": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://altivia.fi/assets/icons-512.png"
+        }
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://altivia.fi/blog/#blog",
+        "name": "Altivia blog",
+        "url": "https://altivia.fi/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://altivia.fi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://altivia.fi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How an AI assistant answers from your company's documents (RAG, explained without jargon)",
+          "item": "https://altivia.fi/blog/how-ai-answers-from-your-documents/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to train an AI model on my documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. With retrieval-augmented generation the model isn't trained on your data at all. Your documents are indexed for search, and the relevant passages are given to the model with each question. Adding or removing a document takes effect immediately, which training can't do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI still make things up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can, but much less often, and you can check. A well-built assistant is told to answer only from the passages it was given, to say when they don't contain the answer, and to cite its sources so people can open the original."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in Finnish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Modern language models and multilingual search models handle Finnish well, and an assistant can answer a Finnish question from an English document or the other way round. Testing on your own Finnish documents is still important."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What file types can it read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically PDF, Word, Excel, PowerPoint, text and web pages, from places such as SharePoint, Google Drive and network shares. Scanned PDFs need text recognition (OCR) first, and complex tables and drawings need extra care."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/altivia-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Altivia blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/altivia.css" />
+  </head>
+  <body>
+    <!-- HEADER_START: generated by scripts/header.py, edit it there -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Altivia home">
+          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
+          <span>ALTIVIA</span>
+        </a>
+        <nav class="nav" id="site-menu" popover aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/partners/">Partners</a>
+          <a href="/private-ai/">Private AI</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+        </nav>
+        <a class="button header-cta" href="/#contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language / Kieli">
+          <span lang="en" aria-current="true" title="In English">EN</span>
+          <a href="/fi/palvelut/" hreflang="fi" lang="fi" title="Suomeksi" aria-label="Suomeksi">FI</a>
+        </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- HEADER_END -->
+
+    <main>
+      <article>
+        <div class="hero compact post-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <p class="eyebrow">Private AI</p>
+            <h1>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon)</h1>
+            <p class="lead">Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.</p>
+            <p class="post-meta">
+              <span>By the Altivia team</span>
+              <span><time datetime="2026-12-16">16 December 2026</time></span>
+              <span>4 min read</span>
+            </p>
+          </div>
+        </div>
+
+        <figure class="post-figure">
+          <img src="/assets/blog/how-ai-answers-from-your-documents.svg" alt="Flow diagram of retrieval-augmented generation: company documents are split into passages and indexed; a question searches the index, the best passages pass a permission check, and the language model writes an answer citing document and page." width="1200" height="630" />
+        </figure>
+
+        <div class="prose">
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>The AI isn't trained on your documents. It searches them for each question and writes an answer from what it finds.</li>
+    <li>That's why good assistants cite the document and page, and why new documents count straight away.</li>
+    <li>Answer quality depends more on search, document quality and permissions than on which AI model you pick.</li>
+  </ul>
+</div>
+
+<p>
+  Ask a general AI chatbot about your company's travel policy and it will confidently describe <em>a</em> travel
+  policy, just not yours. The technique that fixes this has an awkward name, retrieval-augmented generation or RAG,
+  but a simple idea: before answering, look it up.
+</p>
+
+<h2>The open-book exam</h2>
+<p>
+  Think of a language model as a very well-read new employee who has never seen your company's files. Training it
+  on your documents would be like making them memorise every file, which is expensive, slow, and they'd still
+  misremember. RAG instead gives them an open-book exam: for each question, someone fetches the few pages that
+  matter, and the employee answers from those pages and says where they found it.
+</p>
+
+<h2>What happens, step by step</h2>
+
+<h3>1. Your documents are prepared once (and kept up to date)</h3>
+<p>
+  The system reads your files from SharePoint, shared drives or wherever they live. It extracts the text, keeps
+  track of the title, page and who is allowed to open each file, and splits long documents into passages of a few
+  paragraphs each. When files change, it updates those passages.
+</p>
+
+<h3>2. Every passage is indexed for search</h3>
+<p>
+  Each passage is turned into an <em>embedding</em>: a list of numbers that captures its meaning, so that "annual
+  leave" and "vacation days" end up close together even though they share no words. Good systems combine this
+  meaning-based search with ordinary keyword search, which is better at product codes, names and exact terms.
+</p>
+
+<h3>3. A question finds the most relevant passages</h3>
+<p>
+  When someone asks a question, it's searched against the index the same way. The system picks the best
+  handful of passages, often re-ranking them with a second model that judges relevance more carefully.
+</p>
+
+<h3>4. Permissions are checked before the AI sees anything</h3>
+<p>
+  This step is easy to forget and critical to get right. Passages from documents the person isn't allowed to open
+  are removed <em>before</em> they're passed to the model. Otherwise the assistant becomes a way to read the
+  salary spreadsheet by asking nicely.
+</p>
+
+<h3>5. The model writes an answer, with sources</h3>
+<p>
+  The language model gets the question, the selected passages, and instructions: answer only from these passages,
+  say so if they don't contain the answer, and cite each source. The person sees the answer with links to the
+  exact documents and pages, so they can check.
+</p>
+
+<h2>What decides whether it works well</h2>
+<p>
+  When a document assistant gives poor answers, the cause is rarely the AI model. In our experience it's one of
+  these:
+</p>
+<ul>
+  <li><strong>The documents.</strong> Three versions of the same policy, scanned PDFs without text, and key facts that live only in people's heads. The assistant can't be better than its sources.</li>
+  <li><strong>The search.</strong> If the right passage isn't found, the best model in the world can't use it. Splitting, hybrid search and re-ranking matter more than most people expect.</li>
+  <li><strong>Tables and drawings.</strong> Price lists, specifications and technical drawings need special handling to be searchable.</li>
+  <li><strong>No measurement.</strong> "It seems good" isn't a test. Collect 50–100 real questions with known answers from your staff, and measure how many the assistant gets right before and after each change.</li>
+</ul>
+
+<h2>Where the data goes</h2>
+<p>
+  A RAG system has three parts that touch your data: the document store, the search index and the language model.
+  Each can run in an EU cloud region, on your own server, or a mix. For example, documents and index can stay on
+  your premises while questions go to a model in an EU region. We compare the options in <a
+  href="/blog/eu-cloud-vs-on-premise-ai/">EU cloud or your own server?</a>.
+</p>
+
+<h2>A realistic first project</h2>
+<p>
+  Don't start by indexing everything. Pick one department and one well-defined body of documents, such as quality
+  manuals, HR policies or product documentation, where people ask the same questions every week. Measure answer
+  quality on real questions, put it in front of a small group for a few weeks, and track how much time it saves.
+  That's the shape of our four-week <a href="/private-ai/">Private AI pilot</a>.
+</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need to train an AI model on my documents?</summary>
+            <p>No. With retrieval-augmented generation the model isn't trained on your data at all. Your documents are indexed for search, and the relevant passages are given to the model with each question. Adding or removing a document takes effect immediately, which training can't do.</p>
+          </details>
+          <details>
+            <summary>Can the AI still make things up?</summary>
+            <p>It can, but much less often, and you can check. A well-built assistant is told to answer only from the passages it was given, to say when they don't contain the answer, and to cite its sources so people can open the original.</p>
+          </details>
+          <details>
+            <summary>Does it work in Finnish?</summary>
+            <p>Yes. Modern language models and multilingual search models handle Finnish well, and an assistant can answer a Finnish question from an English document or the other way round. Testing on your own Finnish documents is still important.</p>
+          </details>
+          <details>
+            <summary>What file types can it read?</summary>
+            <p>Typically PDF, Word, Excel, PowerPoint, text and web pages, from places such as SharePoint, Google Drive and network shares. Scanned PDFs need text recognition (OCR) first, and complex tables and drawings need extra care.</p>
+          </details>
+        </div>
+        </div>
+      </article>
+
+      <aside class="post-cta">
+        <div class="card">
+          <h2>See it on your own documents</h2>
+          <p>Our €490 readiness assessment tests answer quality on a sample of your real documents and questions before you commit to anything bigger.</p>
+          <a class="button" href="/private-ai/">See Private AI</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Keep reading</p>
+          <h2>More from the blog</h2>
+          <div class="post-grid">
+            <a class="card post-card" href="/blog/chatgpt-confidential-documents/">
+              <img src="/assets/blog/chatgpt-confidential-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</h3>
+                <p>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/eu-cloud-vs-on-premise-ai/">
+              <img src="/assets/blog/eu-cloud-vs-on-premise-ai.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>EU cloud or your own server? Choosing where your company&#x27;s AI runs</h3>
+                <p>A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose.</p>
+                <span class="more">Read article · 4 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/ai-built-app-wont-deploy/">
+              <img src="/assets/blog/ai-built-app-wont-deploy.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</h3>
+                <p>It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</p>
+                <span class="more">Read article · 6 min →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Altivia Oy</span>
+        <span>Business ID 3548452-7 · <a href="mailto:contact@altivia.fi">contact@altivia.fi</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/fi/palvelut/" hreflang="fi" lang="fi">Suomeksi</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
+      (function () {
+        var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
+        if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+          a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
+        });
+      })();
+    </script>
+  </body>
+</html>

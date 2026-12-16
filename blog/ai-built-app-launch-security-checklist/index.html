@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Before you launch an app built with AI: a 12-point security checklist · Altivia</title>
+    <link rel="canonical" href="https://altivia.fi/blog/ai-built-app-launch-security-checklist/" />
+    <meta name="description" content="AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking." />
+    <meta name="theme-color" content="#0080c3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Altivia" />
+    <meta property="og:url" content="https://altivia.fi/blog/ai-built-app-launch-security-checklist/" />
+    <meta property="og:title" content="Before you launch an app built with AI: a 12-point security checklist · Altivia" />
+    <meta property="og:description" content="AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking." />
+    <meta property="og:image" content="https://altivia.fi/assets/og/blog/ai-built-app-launch-security-checklist.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A launch checklist on a clipboard with twelve items ticked, next to a shield and a padlock, for securing an app built with AI tools before launch." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-16" />
+    <meta property="article:section" content="App rescue" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://altivia.fi/blog/ai-built-app-launch-security-checklist/#article",
+      "mainEntityOfPage": "https://altivia.fi/blog/ai-built-app-launch-security-checklist/",
+      "headline": "Before you launch an app built with AI: a 12-point security checklist",
+      "description": "AI tools write code that works, not code that's safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking.",
+      "image": [
+        "https://altivia.fi/assets/og/blog/ai-built-app-launch-security-checklist.png",
+        "https://altivia.fi/assets/blog/ai-built-app-launch-security-checklist.svg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "App rescue",
+      "keywords": "Supabase Row Level Security, Lovable security, vibe coding security, launch checklist, exposed API keys, Stripe webhook verification",
+      "wordCount": 1100,
+      "author": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://altivia.fi/assets/icons-512.png"
+        }
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://altivia.fi/blog/#blog",
+        "name": "Altivia blog",
+        "url": "https://altivia.fi/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://altivia.fi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://altivia.fi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Before you launch an app built with AI: a 12-point security checklist",
+          "item": "https://altivia.fi/blog/ai-built-app-launch-security-checklist/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are apps built with Lovable or Bolt secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can be, but security isn't automatic. The tools generate working features quickly, and the parts that keep data private, such as Row Level Security policies, server-side checks and secret handling, are often missing or incomplete unless you ask for them specifically and verify them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Row Level Security in Supabase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Row Level Security (RLS) is a Postgres feature that decides, row by row, which data each signed-in user may read or change. Because a Supabase app's browser code talks to the database directly with a public key, RLS policies are what stop one user from reading another user's data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check whether my API keys are exposed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open your live site, open the browser's developer tools, and search the loaded JavaScript files (Sources tab) and network requests for 'sk_', 'service_role' and 'secret'. Anything found there is public. Rotate the key and move the code that uses it to the server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Altivia's launch check include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fixed-price €390 review (excluding VAT) of security, data access rules, secrets, backups and error tracking, with a written list of findings ranked by risk and what to do about each."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/altivia-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Altivia blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/altivia.css" />
+  </head>
+  <body>
+    <!-- HEADER_START: generated by scripts/header.py, edit it there -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Altivia home">
+          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
+          <span>ALTIVIA</span>
+        </a>
+        <nav class="nav" id="site-menu" popover aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/partners/">Partners</a>
+          <a href="/private-ai/">Private AI</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+        </nav>
+        <a class="button header-cta" href="/#contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language / Kieli">
+          <span lang="en" aria-current="true" title="In English">EN</span>
+          <a href="/fi/palvelut/" hreflang="fi" lang="fi" title="Suomeksi" aria-label="Suomeksi">FI</a>
+        </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- HEADER_END -->
+
+    <main>
+      <article>
+        <div class="hero compact post-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <p class="eyebrow">App rescue</p>
+            <h1>Before you launch an app built with AI: a 12-point security checklist</h1>
+            <p class="lead">AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking.</p>
+            <p class="post-meta">
+              <span>By the Altivia team</span>
+              <span><time datetime="2026-12-16">16 December 2026</time></span>
+              <span>5 min read</span>
+            </p>
+          </div>
+        </div>
+
+        <figure class="post-figure">
+          <img src="/assets/blog/ai-built-app-launch-security-checklist.svg" alt="A launch checklist on a clipboard with twelve items ticked, next to a shield and a padlock, for securing an app built with AI tools before launch." width="1200" height="630" />
+        </figure>
+
+        <div class="prose">
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>The biggest risk in AI-built apps is data that any signed-in user, or anyone at all, can read. On Supabase, that means Row Level Security policies missing or too loose.</li>
+    <li>Secret keys must never reach the browser. If one has, rotate it.</li>
+    <li>Have backups and error tracking working before launch, not after the first incident.</li>
+  </ul>
+</div>
+
+<p>
+  An AI coding tool is optimised to make the feature you asked for work. Ask for "a page where users see their
+  invoices" and you'll get one. Whether it also stops users from seeing <em>everyone else's</em> invoices depends on
+  details the tool may not have been asked about. Run these twelve checks before real users and real data arrive.
+</p>
+
+<h2>Data access</h2>
+
+<h3>1. Row Level Security is on for every table</h3>
+<p>
+  In a Supabase app, the browser talks to the database directly with the public <em>anon</em> key. That's fine
+  by design, but only because Row Level Security (RLS) decides what each user may see. In the Supabase dashboard,
+  check that RLS is enabled on every table in the <code>public</code> schema. A table without RLS can be read and
+  changed by anyone who has your site's address.
+</p>
+
+<h3>2. The policies actually restrict access</h3>
+<p>
+  RLS being on isn't enough. A policy such as <code>using (true)</code> or "authenticated users can select" lets any
+  signed-in user read every row. Read each policy and ask: does it compare the row's owner
+  (<code>user_id</code>, <code>org_id</code>) with <code>auth.uid()</code>? Then test it: sign in as two
+  different users and try to load each other's data by changing an ID in the request.
+</p>
+
+<h3>3. Authorization is checked on the server, not just hidden in the UI</h3>
+<p>
+  Hiding the "Admin" button from normal users doesn't stop them calling the admin API. Every server route and
+  edge function must check who is calling and what they're allowed to do, using the verified session, not a user ID
+  or role sent from the browser.
+</p>
+
+<h3>4. Storage buckets aren't public by accident</h3>
+<p>
+  Uploaded files, such as invoices, ID photos or contracts, often go into a public bucket because that's simplest
+  to display. If the files are private, make the bucket private, add storage policies, and serve files through
+  short-lived signed URLs.
+</p>
+
+<h2>Secrets and payments</h2>
+
+<h3>5. No secret keys in front-end code</h3>
+<p>
+  Search your repository and the live site's JavaScript for <code>sk_live</code>, <code>service_role</code>,
+  <code>secret</code> and your AI provider's key prefix. Publishable keys are meant to be public; secret keys are
+  not. If one has ever been committed or deployed, assume it's compromised: rotate it, then move the code that
+  uses it into a server function. Also check that <code>.env</code> is in <code>.gitignore</code>.
+</p>
+
+<h3>6. Payment webhooks are verified</h3>
+<p>
+  If your app grants access when Stripe (or another provider) calls a webhook, that endpoint must verify the
+  webhook signature. Otherwise anyone can call it and give themselves a paid plan. Also make sure prices come from
+  your server or the provider, never from a value the browser sends.
+</p>
+
+<h3>7. Your AI API key can't be run up by strangers</h3>
+<p>
+  Apps with an AI feature often call OpenAI or Anthropic through a server function that anyone can call. Require a
+  signed-in user, add per-user limits, and set a monthly spending cap in the provider's dashboard so a bug or an
+  abuser can't produce a four-figure bill overnight.
+</p>
+
+<h2>Input and abuse</h2>
+
+<h3>8. Input is validated on the server</h3>
+<p>
+  Form validation in the browser is for convenience. Validate lengths, types and allowed values again on the
+  server or with database constraints, and never build SQL queries by gluing strings together.
+</p>
+
+<h3>9. Sign-up and sign-in have rate limits</h3>
+<p>
+  Turn on email confirmation and CAPTCHA or rate limiting for sign-up, password reset and magic links, or bots
+  will use your app to send spam from your domain and burn through your email quota.
+</p>
+
+<h2>Running in production</h2>
+
+<h3>10. Backups exist and you know how to restore them</h3>
+<p>
+  Check what your database plan includes. Daily backups with a short retention may not be enough once customers
+  depend on you. Whatever you have, try a restore once, into a separate project, before you need it.
+</p>
+
+<h3>11. Errors are tracked</h3>
+<p>
+  Without error tracking you'll learn about bugs from angry customers. Add a tool such as Sentry to the front end
+  and the server functions, and send alerts to an inbox someone reads.
+</p>
+
+<h3>12. Dependencies, admin access and the paperwork</h3>
+<p>
+  Run <code>npm audit</code> and update packages with known critical issues. Turn on two-factor authentication for
+  everyone with access to the hosting, database, domain and payment accounts. And if you collect personal data
+  from people in the EU, publish a privacy policy that says what you collect, why and for how long, and list the
+  services that process it.
+</p>
+
+<h2>Prioritise if you're short of time</h2>
+<p>
+  If you can only do three things today: confirm RLS is on with strict policies (checks 1 and 2), make sure no
+  secret key is in the browser (check 5), and verify your payment webhook (check 6). Those three cover most of the
+  serious incidents we see. If the app won't even deploy yet, start with our guide to <a
+  href="/blog/ai-built-app-wont-deploy/">the most common deploy failures</a>.
+</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Are apps built with Lovable or Bolt secure?</summary>
+            <p>They can be, but security isn't automatic. The tools generate working features quickly, and the parts that keep data private, such as Row Level Security policies, server-side checks and secret handling, are often missing or incomplete unless you ask for them specifically and verify them.</p>
+          </details>
+          <details>
+            <summary>What is Row Level Security in Supabase?</summary>
+            <p>Row Level Security (RLS) is a Postgres feature that decides, row by row, which data each signed-in user may read or change. Because a Supabase app's browser code talks to the database directly with a public key, RLS policies are what stop one user from reading another user's data.</p>
+          </details>
+          <details>
+            <summary>How do I check whether my API keys are exposed?</summary>
+            <p>Open your live site, open the browser's developer tools, and search the loaded JavaScript files (Sources tab) and network requests for 'sk_', 'service_role' and 'secret'. Anything found there is public. Rotate the key and move the code that uses it to the server.</p>
+          </details>
+          <details>
+            <summary>What does Altivia&#x27;s launch check include?</summary>
+            <p>A fixed-price €390 review (excluding VAT) of security, data access rules, secrets, backups and error tracking, with a written list of findings ranked by risk and what to do about each.</p>
+          </details>
+        </div>
+        </div>
+      </article>
+
+      <aside class="post-cta">
+        <div class="card">
+          <h2>Want a second pair of eyes before launch?</h2>
+          <p>Our €390 launch check covers everything on this list and comes back as a written report ranked by risk, with a fixed price for any fixes.</p>
+          <a class="button" href="/services/#rescue">Book a launch check</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Keep reading</p>
+          <h2>More from the blog</h2>
+          <div class="post-grid">
+            <a class="card post-card" href="/blog/ai-built-app-wont-deploy/">
+              <img src="/assets/blog/ai-built-app-wont-deploy.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</h3>
+                <p>It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</p>
+                <span class="more">Read article · 6 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/chatgpt-confidential-documents/">
+              <img src="/assets/blog/chatgpt-confidential-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</h3>
+                <p>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/how-ai-answers-from-your-documents/">
+              <img src="/assets/blog/how-ai-answers-from-your-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon)</h3>
+                <p>Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.</p>
+                <span class="more">Read article · 4 min →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Altivia Oy</span>
+        <span>Business ID 3548452-7 · <a href="mailto:contact@altivia.fi">contact@altivia.fi</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/fi/palvelut/" hreflang="fi" lang="fi">Suomeksi</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
+      (function () {
+        var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
+        if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+          a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes · Altivia</title>
+    <link rel="canonical" href="https://altivia.fi/blog/ai-built-app-wont-deploy/" />
+    <meta name="description" content="It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it." />
+    <meta name="theme-color" content="#0080c3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Altivia" />
+    <meta property="og:url" content="https://altivia.fi/blog/ai-built-app-wont-deploy/" />
+    <meta property="og:title" content="Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes · Altivia" />
+    <meta property="og:description" content="It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it." />
+    <meta property="og:image" content="https://altivia.fi/assets/og/blog/ai-built-app-wont-deploy.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diagram: an app that works in the AI tool&#x27;s preview passes through a deploy pipeline with eight checkpoints (environment variables, build, Node version, routing, CORS, database, OAuth, secrets) before reaching production." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-16" />
+    <meta property="article:section" content="App rescue" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://altivia.fi/blog/ai-built-app-wont-deploy/#article",
+      "mainEntityOfPage": "https://altivia.fi/blog/ai-built-app-wont-deploy/",
+      "headline": "Your app built with Lovable, Bolt or Cursor won't deploy? The 8 most common causes",
+      "description": "It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.",
+      "image": [
+        "https://altivia.fi/assets/og/blog/ai-built-app-wont-deploy.png",
+        "https://altivia.fi/assets/blog/ai-built-app-wont-deploy.svg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "App rescue",
+      "keywords": "Lovable deploy error, Bolt app not deploying, Cursor app deployment, Vercel build failed, Netlify 404 on refresh, environment variables, Supabase",
+      "wordCount": 1320,
+      "author": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://altivia.fi/assets/icons-512.png"
+        }
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://altivia.fi/blog/#blog",
+        "name": "Altivia blog",
+        "url": "https://altivia.fi/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://altivia.fi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://altivia.fi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Your app built with Lovable, Bolt or Cursor won't deploy? The 8 most common causes",
+          "item": "https://altivia.fi/blog/ai-built-app-wont-deploy/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my app work in the Lovable or Bolt preview but not after deploying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The preview runs in a development setup the tool manages for you: environment variables are filled in, routing is handled and errors are forgiving. A production deploy runs a strict build on a different server, so anything the preview papered over, such as a missing variable or a type error, surfaces there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I get a 404 when I refresh a page on Netlify or Vercel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Single-page apps handle routes in the browser. When you refresh /dashboard, the server looks for a file called dashboard and finds none. Add a rewrite rule that sends every path to index.html: a _redirects file on Netlify or a rewrites entry in vercel.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to put my Supabase or Stripe keys in the front end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the public ones. The Supabase anon key and Stripe publishable key are designed to be public, provided Row Level Security is on. The Supabase service role key and Stripe secret key must only ever live on a server or in an edge function."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to have someone fix a deploy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At Altivia a written diagnosis is €149 and is credited to the fix; typical deploy, sign-in or payment fixes are a fixed €300–900 (prices exclude VAT). Many deploy problems are found within the diagnosis itself."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/altivia-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Altivia blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/altivia.css" />
+  </head>
+  <body>
+    <!-- HEADER_START: generated by scripts/header.py, edit it there -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Altivia home">
+          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
+          <span>ALTIVIA</span>
+        </a>
+        <nav class="nav" id="site-menu" popover aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/partners/">Partners</a>
+          <a href="/private-ai/">Private AI</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+        </nav>
+        <a class="button header-cta" href="/#contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language / Kieli">
+          <span lang="en" aria-current="true" title="In English">EN</span>
+          <a href="/fi/palvelut/" hreflang="fi" lang="fi" title="Suomeksi" aria-label="Suomeksi">FI</a>
+        </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- HEADER_END -->
+
+    <main>
+      <article>
+        <div class="hero compact post-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <p class="eyebrow">App rescue</p>
+            <h1>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</h1>
+            <p class="lead">It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</p>
+            <p class="post-meta">
+              <span>By the Altivia team</span>
+              <span><time datetime="2026-12-16">16 December 2026</time></span>
+              <span>6 min read</span>
+            </p>
+          </div>
+        </div>
+
+        <figure class="post-figure">
+          <img src="/assets/blog/ai-built-app-wont-deploy.svg" alt="Diagram: an app that works in the AI tool&#x27;s preview passes through a deploy pipeline with eight checkpoints (environment variables, build, Node version, routing, CORS, database, OAuth, secrets) before reaching production." width="1200" height="630" />
+        </figure>
+
+        <div class="prose">
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>Most failed deploys of AI-built apps come down to eight causes, and the first three account for most of them: missing environment variables, code that only works in dev mode, and a mismatched Node version.</li>
+    <li>Read the build log from the top, not the bottom. The first error is usually the real one.</li>
+    <li>If the build succeeds but the live site is blank or broken, open the browser console: it tells you which of causes 4–8 you have.</li>
+  </ul>
+</div>
+
+<p>
+  Tools like Lovable, Bolt, Cursor and Replit have made it possible to build a working app in an afternoon. The
+  preview looks great. Then you press deploy, or connect Vercel or Netlify, and get a red build log, a blank page,
+  or a site that works until someone refreshes it.
+</p>
+<p>
+  We fix these apps every week as part of our <a href="/services/#rescue">app rescue service</a>, and the same
+  handful of problems come up again and again. Here they are, roughly in order of how often we see them.
+</p>
+
+<h2>1. Missing or misnamed environment variables</h2>
+<p>
+  The preview filled in your Supabase URL, API keys and other settings automatically. Your hosting provider
+  doesn't know about them until you add them yourself. The build may pass, but the live app can't reach its
+  database or shows <code>undefined</code> where a URL should be.
+</p>
+<p>
+  Check two things. First, every variable in your <code>.env</code> file (or the tool's secrets panel) also exists
+  in the host's environment settings, for the production environment. Second, the names have the prefix your
+  framework needs to expose them to the browser: <code>VITE_</code> for Vite apps, which is what Lovable and Bolt
+  usually generate, and <code>NEXT_PUBLIC_</code> for Next.js. A variable without the prefix is silently
+  <code>undefined</code> in the browser. Variables are baked in at build time, so redeploy after changing them.
+</p>
+
+<h2>2. Code that only works in development mode</h2>
+<p>
+  The development server is forgiving: it skips type checks, tolerates unused imports and loads files lazily. The
+  production build (<code>npm run build</code>) is strict. TypeScript errors, imports with the wrong letter case
+  (<code>./Components/Button</code> versus <code>./components/Button</code>, which works on a Mac and fails on the
+  Linux build server) and references to files that were deleted all show up only at build time.
+</p>
+<p>
+  Run <code>npm run build</code> on your own computer before deploying. If it fails locally, it will fail on the
+  server, and the error is easier to read.
+</p>
+
+<h2>3. The wrong Node.js version</h2>
+<p>
+  Hosting providers pick a default Node version that may be older or newer than the one your app was built with.
+  Errors such as <code>SyntaxError: Unexpected token</code> inside <code>node_modules</code>, or a package refusing
+  to install, often mean a version mismatch. Pin the version with an <code>engines</code> field in
+  <code>package.json</code> or the host's Node version setting, and commit your lock file
+  (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code> or <code>bun.lockb</code>) so the server installs
+  exactly what you tested.
+</p>
+
+<h2>4. 404 errors when you refresh a page</h2>
+<p>
+  Your home page loads, links work, but refreshing <code>/dashboard</code> gives a 404. Single-page apps handle
+  routing in the browser, while the server is looking for a file that doesn't exist. Add a rewrite so every path
+  serves <code>index.html</code>: a <code>public/_redirects</code> file containing <code>/* /index.html 200</code>
+  on Netlify, or a <code>rewrites</code> rule in <code>vercel.json</code> on Vercel.
+</p>
+
+<h2>5. CORS errors calling your own API</h2>
+<p>
+  The browser console shows "blocked by CORS policy". In the preview, the app and its API ran on the same address;
+  in production they're on different domains, and the API doesn't allow requests from yours. Add your production
+  domain, and any custom domain, to the API's allowed origins. For Supabase edge functions, that means returning
+  the right <code>Access-Control-Allow-Origin</code> header and answering the <code>OPTIONS</code> preflight request.
+</p>
+
+<h2>6. The database schema doesn't match the code</h2>
+<p>
+  The AI tool changed tables in a development database as you went, but the production database never got those
+  changes. The result is errors like "relation does not exist" or "column not found", or empty pages. Make sure
+  every schema change is a migration file in the repository, and that the migrations have been run against the
+  production database.
+</p>
+
+<h2>7. Sign-in redirects to localhost or fails</h2>
+<p>
+  Google, GitHub or magic-link sign-in works in the preview, then sends users to <code>localhost:3000</code> or an
+  error page in production. Your auth provider only allows redirects to URLs it knows. Update the site URL and the
+  list of allowed redirect URLs in Supabase (or Firebase, Clerk, Auth0) and in the Google Cloud or GitHub OAuth
+  settings to include your real domain.
+</p>
+
+<h2>8. Server-only code shipped to the browser</h2>
+<p>
+  Sometimes the build fails because a package that only runs on a server, such as one that reads files or uses a
+  secret key, was imported into front-end code. More dangerously, sometimes it succeeds, and a secret key ends up
+  readable by anyone who opens the browser's developer tools. Any secret key, such as a Stripe secret key or a
+  Supabase service role key, belongs in a server route or edge function, never in a component. If one has been
+  deployed to the browser, rotate it now. Our <a href="/blog/ai-built-app-launch-security-checklist/">launch security
+  checklist</a> covers this and the rest of what to check before going live.
+</p>
+
+<h2>How to read a build log</h2>
+<p>
+  Build logs are long, and the last lines usually say something unhelpful like "command exited with code 1". Scroll
+  up to the first line that says <em>error</em>: that's the cause, and everything after it is a consequence. Copy
+  that line, plus the file and line number it mentions, into your AI tool and ask it to fix that specific error
+  rather than "fix the deploy". You'll get a much better answer.
+</p>
+
+<h2>When to get help</h2>
+<p>
+  If you've gone round the loop of pasting errors back into the AI tool three or four times and each fix creates a
+  new problem, stop. That loop usually means the cause is in configuration outside the code, such as the host, the
+  database or the auth provider, which the AI tool can't see. An engineer who can look at all of them at once will
+  usually find it quickly.
+</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Why does my app work in the Lovable or Bolt preview but not after deploying?</summary>
+            <p>The preview runs in a development setup the tool manages for you: environment variables are filled in, routing is handled and errors are forgiving. A production deploy runs a strict build on a different server, so anything the preview papered over, such as a missing variable or a type error, surfaces there.</p>
+          </details>
+          <details>
+            <summary>Why do I get a 404 when I refresh a page on Netlify or Vercel?</summary>
+            <p>Single-page apps handle routes in the browser. When you refresh /dashboard, the server looks for a file called dashboard and finds none. Add a rewrite rule that sends every path to index.html: a _redirects file on Netlify or a rewrites entry in vercel.json.</p>
+          </details>
+          <details>
+            <summary>Is it safe to put my Supabase or Stripe keys in the front end?</summary>
+            <p>Only the public ones. The Supabase anon key and Stripe publishable key are designed to be public, provided Row Level Security is on. The Supabase service role key and Stripe secret key must only ever live on a server or in an edge function.</p>
+          </details>
+          <details>
+            <summary>How much does it cost to have someone fix a deploy?</summary>
+            <p>At Altivia a written diagnosis is €149 and is credited to the fix; typical deploy, sign-in or payment fixes are a fixed €300–900 (prices exclude VAT). Many deploy problems are found within the diagnosis itself.</p>
+          </details>
+        </div>
+        </div>
+      </article>
+
+      <aside class="post-cta">
+        <div class="card">
+          <h2>Stuck on a deploy?</h2>
+          <p>Send us the link to your app or repository. You get a written diagnosis within 48 hours with a fixed price for the fix, and the €149 is credited if you go ahead.</p>
+          <a class="button" href="/services/#rescue">See app rescue</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Keep reading</p>
+          <h2>More from the blog</h2>
+          <div class="post-grid">
+            <a class="card post-card" href="/blog/ai-built-app-launch-security-checklist/">
+              <img src="/assets/blog/ai-built-app-launch-security-checklist.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Before you launch an app built with AI: a 12-point security checklist</h3>
+                <p>AI tools write code that works, not code that&#x27;s safe. Twelve checks to run before real users and real data arrive, from Supabase Row Level Security to backups and error tracking.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/chatgpt-confidential-documents/">
+              <img src="/assets/blog/chatgpt-confidential-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</h3>
+                <p>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/how-ai-answers-from-your-documents/">
+              <img src="/assets/blog/how-ai-answers-from-your-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon)</h3>
+                <p>Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.</p>
+                <span class="more">Read article · 4 min →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Altivia Oy</span>
+        <span>Business ID 3548452-7 · <a href="mailto:contact@altivia.fi">contact@altivia.fi</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/fi/palvelut/" hreflang="fi" lang="fi">Suomeksi</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
+      (function () {
+        var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
+        if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+          a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
+        });
+      })();
+    </script>
+  </body>
+</html>

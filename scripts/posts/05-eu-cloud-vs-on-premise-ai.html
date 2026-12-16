@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "EU cloud or your own server? Choosing where your company's AI runs",
+  "short": "EU cloud or your own server for AI?",
+  "description": "A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose.",
+  "summary": "Comparison of three ways to run a private company AI assistant: in an EU cloud region using commercial models, fully on-premises with open-weight models on your own GPU server, or a hybrid where documents and search stay on-site while questions go to an EU-hosted model. Covers data control, answer quality, cost, maintenance and how to choose.",
+  "date": "2026-12-16",
+  "tag": "Private AI",
+  "keywords": ["on-premise AI", "local LLM for business", "EU data residency AI", "Azure OpenAI EU", "AWS Bedrock Frankfurt", "open-weight models", "GPU server for AI"],
+  "image_alt": "Three columns comparing where a company AI runs: EU cloud (a cloud with an EU flag), on-premises (a server rack in an office) and hybrid (documents on-site, model in the EU cloud), rated on control, answer quality and starting cost.",
+  "faq": [
+    ["Can we run ChatGPT on our own server?", "Not ChatGPT itself: OpenAI's leading models only run on its own and partners' clouds. You can run open-weight models, such as those from Mistral, Meta, Google or Alibaba's Qwen family, on your own hardware. The best of them are very capable for answering from documents, though not quite at the level of the top commercial models."],
+    ["What hardware does an on-premises AI assistant need?", "For a small or medium-sized company, typically one server with one or two modern GPUs with plenty of memory. The exact size depends on the model, how many people use it at once and how fast answers need to be. We size it on your expected usage rather than guessing."],
+    ["Is an EU cloud region enough for GDPR?", "Data residency in the EU removes the international transfer question for stored data, but you still need a data processing agreement, a legal basis, access controls and a check on the provider's support access and subprocessors. Many companies find EU cloud satisfies both GDPR and their clients."],
+    ["Which option is cheapest?", "For most small and medium-sized companies, EU cloud: you pay per use and there's no hardware. On-premises costs more up front but has predictable running costs, which can pay off with heavy, steady use or when it's the only acceptable option."]
+  ],
+  "cta": {
+    "title": "Get a straight recommendation",
+    "text": "In a free 30-minute call we'll tell you which setup fits your requirements and budget, including when you don't need a private server at all.",
+    "href": "/private-ai/",
+    "label": "See Private AI"
+  }
+}
+-->
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li><strong>EU cloud</strong> is the default for most companies: fastest to start, best answer quality, lowest starting cost.</li>
+    <li><strong>Your own server</strong> is for data that must not leave the building, at the price of hardware and somewhat weaker models.</li>
+    <li><strong>Hybrid</strong> keeps documents and search on-site and sends only the question and a few passages to an EU-hosted model.</li>
+  </ul>
+</div>
+
+<p>
+  Once a company decides it wants an AI assistant that answers from its own documents (we explain how that works
+  in <a href="/blog/how-ai-answers-from-your-documents/">this guide</a>), the next question is where it should run.
+  There are three realistic answers.
+</p>
+
+<h2>Option 1: EU cloud</h2>
+<p>
+  Everything runs in a data centre in the EU, for example on Microsoft Azure, AWS or Google Cloud regions in Sweden,
+  Finland, Germany or Ireland, or with a European provider. The language model is a commercial model offered in
+  that region, such as GPT or Claude models through the cloud provider, under a business agreement that rules out
+  training on your data.
+</p>
+<ul>
+  <li><strong>Pros:</strong> the strongest models, no hardware, quick to start, scales up and down, pay for what you use.</li>
+  <li><strong>Cons:</strong> your data is processed by a third party (in the EU, under contract), and some client contracts or security requirements won't accept that.</li>
+</ul>
+
+<h2>Option 2: Your own server</h2>
+<p>
+  A server with one or more GPUs sits in your office or your own data centre and runs an open-weight model. The
+  documents, the search index and every question stay inside your network. It can even run with no internet
+  connection at all.
+</p>
+<ul>
+  <li><strong>Pros:</strong> complete control, no data leaves the building, predictable running costs, works for classified or heavily restricted material.</li>
+  <li><strong>Cons:</strong> hardware purchase up front, someone has to look after it, and open models, while good, trail the best commercial models on the hardest questions.</li>
+</ul>
+
+<h2>Option 3: Hybrid</h2>
+<p>
+  Documents and the search index stay on your own server. When someone asks a question, only the question and the
+  few relevant passages are sent to a model in an EU region, and nothing is stored there. Sensitive document
+  collections can be marked to use only a local model.
+</p>
+<ul>
+  <li><strong>Pros:</strong> your document library never leaves; you still get strong answers; smaller hardware than fully on-premises.</li>
+  <li><strong>Cons:</strong> more moving parts, and passages do still travel, so it may not satisfy the strictest rules.</li>
+</ul>
+
+<h2>Side by side</h2>
+<table>
+  <thead>
+    <tr><th></th><th>EU cloud</th><th>Own server</th><th>Hybrid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Where documents live</td><td>EU data centre</td><td>Your premises</td><td>Your premises</td></tr>
+    <tr><td>Where questions are answered</td><td>EU data centre</td><td>Your premises</td><td>EU data centre or on-site</td></tr>
+    <tr><td>Answer quality</td><td>Best</td><td>Good</td><td>Best</td></tr>
+    <tr><td>Starting cost</td><td>Lowest</td><td>Highest (hardware)</td><td>Medium</td></tr>
+    <tr><td>Upkeep</td><td>Lowest</td><td>Highest</td><td>Medium</td></tr>
+    <tr><td>Works offline</td><td>No</td><td>Yes</td><td>Partly</td></tr>
+  </tbody>
+</table>
+
+<h2>How to choose</h2>
+<ol>
+  <li><strong>Start from your hardest requirement.</strong> If a contract, a security classification or your board says data must not leave your premises, the answer is your own server, and the rest is detail.</li>
+  <li><strong>Otherwise, start in the EU cloud.</strong> It's the fastest way to learn whether the assistant is useful at all. Moving to a hybrid or on-premises setup later is straightforward if the search and permissions are built well.</li>
+  <li><strong>Test quality on your own questions.</strong> Run the same 50–100 real questions through a commercial model and an open model on your documents. The gap is often smaller than expected for document Q&amp;A, and sometimes it isn't. Either way, you decide on evidence.</li>
+  <li><strong>Count the whole cost.</strong> For on-premises, include the hardware, power, someone's time to look after it, and replacement in a few years. For cloud, estimate usage from the number of people and questions per day.</li>
+</ol>
+<p>
+  If you're still deciding whether the data may go to an external service at all, start with <a
+  href="/blog/chatgpt-confidential-documents/">our guide to ChatGPT and confidential documents</a>.
+</p>

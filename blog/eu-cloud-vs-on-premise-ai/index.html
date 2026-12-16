@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU cloud or your own server? Choosing where your company&#x27;s AI runs · Altivia</title>
+    <link rel="canonical" href="https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/" />
+    <meta name="description" content="A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose." />
+    <meta name="theme-color" content="#0080c3" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Altivia" />
+    <meta property="og:url" content="https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/" />
+    <meta property="og:title" content="EU cloud or your own server? Choosing where your company&#x27;s AI runs · Altivia" />
+    <meta property="og:description" content="A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose." />
+    <meta property="og:image" content="https://altivia.fi/assets/og/blog/eu-cloud-vs-on-premise-ai.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Three columns comparing where a company AI runs: EU cloud (a cloud with an EU flag), on-premises (a server rack in an office) and hybrid (documents on-site, model in the EU cloud), rated on control, answer quality and starting cost." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="article:modified_time" content="2026-12-16" />
+    <meta property="article:section" content="Private AI" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/#article",
+      "mainEntityOfPage": "https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/",
+      "headline": "EU cloud or your own server? Choosing where your company's AI runs",
+      "description": "A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose.",
+      "image": [
+        "https://altivia.fi/assets/og/blog/eu-cloud-vs-on-premise-ai.png",
+        "https://altivia.fi/assets/blog/eu-cloud-vs-on-premise-ai.svg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Private AI",
+      "keywords": "on-premise AI, local LLM for business, EU data residency AI, Azure OpenAI EU, AWS Bedrock Frankfurt, open-weight models, GPU server for AI",
+      "wordCount": 880,
+      "author": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://altivia.fi/#organization",
+        "name": "Altivia Oy",
+        "url": "https://altivia.fi/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://altivia.fi/assets/icons-512.png"
+        }
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://altivia.fi/blog/#blog",
+        "name": "Altivia blog",
+        "url": "https://altivia.fi/blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://altivia.fi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://altivia.fi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EU cloud or your own server? Choosing where your company's AI runs",
+          "item": "https://altivia.fi/blog/eu-cloud-vs-on-premise-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can we run ChatGPT on our own server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not ChatGPT itself: OpenAI's leading models only run on its own and partners' clouds. You can run open-weight models, such as those from Mistral, Meta, Google or Alibaba's Qwen family, on your own hardware. The best of them are very capable for answering from documents, though not quite at the level of the top commercial models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hardware does an on-premises AI assistant need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a small or medium-sized company, typically one server with one or two modern GPUs with plenty of memory. The exact size depends on the model, how many people use it at once and how fast answers need to be. We size it on your expected usage rather than guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an EU cloud region enough for GDPR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data residency in the EU removes the international transfer question for stored data, but you still need a data processing agreement, a legal basis, access controls and a check on the provider's support access and subprocessors. Many companies find EU cloud satisfies both GDPR and their clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which option is cheapest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most small and medium-sized companies, EU cloud: you pay per use and there's no hardware. On-premises costs more up front but has predictable running costs, which can pay off with heavy, steady use or when it's the only acceptable option."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/altivia-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Altivia blog" href="/blog/feed.xml" />
+    <link rel="stylesheet" href="/assets/altivia.css" />
+  </head>
+  <body>
+    <!-- HEADER_START: generated by scripts/header.py, edit it there -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Altivia home">
+          <img src="/assets/altivia-mark.png" alt="" width="29" height="34" />
+          <span>ALTIVIA</span>
+        </a>
+        <nav class="nav" id="site-menu" popover aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/partners/">Partners</a>
+          <a href="/private-ai/">Private AI</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+        </nav>
+        <a class="button header-cta" href="/#contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language / Kieli">
+          <span lang="en" aria-current="true" title="In English">EN</span>
+          <a href="/fi/palvelut/" hreflang="fi" lang="fi" title="Suomeksi" aria-label="Suomeksi">FI</a>
+        </div>
+        <button class="menu-toggle" type="button" popovertarget="site-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="close" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+    <!-- HEADER_END -->
+
+    <main>
+      <article>
+        <div class="hero compact post-hero">
+          <div class="wrap">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+            <p class="eyebrow">Private AI</p>
+            <h1>EU cloud or your own server? Choosing where your company&#x27;s AI runs</h1>
+            <p class="lead">A private AI assistant can run in an EU cloud region, on a server in your office, or a mix of both. How the options compare on data control, answer quality, cost and upkeep, and how to choose.</p>
+            <p class="post-meta">
+              <span>By the Altivia team</span>
+              <span><time datetime="2026-12-16">16 December 2026</time></span>
+              <span>4 min read</span>
+            </p>
+          </div>
+        </div>
+
+        <figure class="post-figure">
+          <img src="/assets/blog/eu-cloud-vs-on-premise-ai.svg" alt="Three columns comparing where a company AI runs: EU cloud (a cloud with an EU flag), on-premises (a server rack in an office) and hybrid (documents on-site, model in the EU cloud), rated on control, answer quality and starting cost." width="1200" height="630" />
+        </figure>
+
+        <div class="prose">
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li><strong>EU cloud</strong> is the default for most companies: fastest to start, best answer quality, lowest starting cost.</li>
+    <li><strong>Your own server</strong> is for data that must not leave the building, at the price of hardware and somewhat weaker models.</li>
+    <li><strong>Hybrid</strong> keeps documents and search on-site and sends only the question and a few passages to an EU-hosted model.</li>
+  </ul>
+</div>
+
+<p>
+  Once a company decides it wants an AI assistant that answers from its own documents (we explain how that works
+  in <a href="/blog/how-ai-answers-from-your-documents/">this guide</a>), the next question is where it should run.
+  There are three realistic answers.
+</p>
+
+<h2>Option 1: EU cloud</h2>
+<p>
+  Everything runs in a data centre in the EU, for example on Microsoft Azure, AWS or Google Cloud regions in Sweden,
+  Finland, Germany or Ireland, or with a European provider. The language model is a commercial model offered in
+  that region, such as GPT or Claude models through the cloud provider, under a business agreement that rules out
+  training on your data.
+</p>
+<ul>
+  <li><strong>Pros:</strong> the strongest models, no hardware, quick to start, scales up and down, pay for what you use.</li>
+  <li><strong>Cons:</strong> your data is processed by a third party (in the EU, under contract), and some client contracts or security requirements won't accept that.</li>
+</ul>
+
+<h2>Option 2: Your own server</h2>
+<p>
+  A server with one or more GPUs sits in your office or your own data centre and runs an open-weight model. The
+  documents, the search index and every question stay inside your network. It can even run with no internet
+  connection at all.
+</p>
+<ul>
+  <li><strong>Pros:</strong> complete control, no data leaves the building, predictable running costs, works for classified or heavily restricted material.</li>
+  <li><strong>Cons:</strong> hardware purchase up front, someone has to look after it, and open models, while good, trail the best commercial models on the hardest questions.</li>
+</ul>
+
+<h2>Option 3: Hybrid</h2>
+<p>
+  Documents and the search index stay on your own server. When someone asks a question, only the question and the
+  few relevant passages are sent to a model in an EU region, and nothing is stored there. Sensitive document
+  collections can be marked to use only a local model.
+</p>
+<ul>
+  <li><strong>Pros:</strong> your document library never leaves; you still get strong answers; smaller hardware than fully on-premises.</li>
+  <li><strong>Cons:</strong> more moving parts, and passages do still travel, so it may not satisfy the strictest rules.</li>
+</ul>
+
+<h2>Side by side</h2>
+<table>
+  <thead>
+    <tr><th></th><th>EU cloud</th><th>Own server</th><th>Hybrid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Where documents live</td><td>EU data centre</td><td>Your premises</td><td>Your premises</td></tr>
+    <tr><td>Where questions are answered</td><td>EU data centre</td><td>Your premises</td><td>EU data centre or on-site</td></tr>
+    <tr><td>Answer quality</td><td>Best</td><td>Good</td><td>Best</td></tr>
+    <tr><td>Starting cost</td><td>Lowest</td><td>Highest (hardware)</td><td>Medium</td></tr>
+    <tr><td>Upkeep</td><td>Lowest</td><td>Highest</td><td>Medium</td></tr>
+    <tr><td>Works offline</td><td>No</td><td>Yes</td><td>Partly</td></tr>
+  </tbody>
+</table>
+
+<h2>How to choose</h2>
+<ol>
+  <li><strong>Start from your hardest requirement.</strong> If a contract, a security classification or your board says data must not leave your premises, the answer is your own server, and the rest is detail.</li>
+  <li><strong>Otherwise, start in the EU cloud.</strong> It's the fastest way to learn whether the assistant is useful at all. Moving to a hybrid or on-premises setup later is straightforward if the search and permissions are built well.</li>
+  <li><strong>Test quality on your own questions.</strong> Run the same 50–100 real questions through a commercial model and an open model on your documents. The gap is often smaller than expected for document Q&amp;A, and sometimes it isn't. Either way, you decide on evidence.</li>
+  <li><strong>Count the whole cost.</strong> For on-premises, include the hardware, power, someone's time to look after it, and replacement in a few years. For cloud, estimate usage from the number of people and questions per day.</li>
+</ol>
+<p>
+  If you're still deciding whether the data may go to an external service at all, start with <a
+  href="/blog/chatgpt-confidential-documents/">our guide to ChatGPT and confidential documents</a>.
+</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can we run ChatGPT on our own server?</summary>
+            <p>Not ChatGPT itself: OpenAI's leading models only run on its own and partners' clouds. You can run open-weight models, such as those from Mistral, Meta, Google or Alibaba's Qwen family, on your own hardware. The best of them are very capable for answering from documents, though not quite at the level of the top commercial models.</p>
+          </details>
+          <details>
+            <summary>What hardware does an on-premises AI assistant need?</summary>
+            <p>For a small or medium-sized company, typically one server with one or two modern GPUs with plenty of memory. The exact size depends on the model, how many people use it at once and how fast answers need to be. We size it on your expected usage rather than guessing.</p>
+          </details>
+          <details>
+            <summary>Is an EU cloud region enough for GDPR?</summary>
+            <p>Data residency in the EU removes the international transfer question for stored data, but you still need a data processing agreement, a legal basis, access controls and a check on the provider's support access and subprocessors. Many companies find EU cloud satisfies both GDPR and their clients.</p>
+          </details>
+          <details>
+            <summary>Which option is cheapest?</summary>
+            <p>For most small and medium-sized companies, EU cloud: you pay per use and there's no hardware. On-premises costs more up front but has predictable running costs, which can pay off with heavy, steady use or when it's the only acceptable option.</p>
+          </details>
+        </div>
+        </div>
+      </article>
+
+      <aside class="post-cta">
+        <div class="card">
+          <h2>Get a straight recommendation</h2>
+          <p>In a free 30-minute call we'll tell you which setup fits your requirements and budget, including when you don't need a private server at all.</p>
+          <a class="button" href="/private-ai/">See Private AI</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Keep reading</p>
+          <h2>More from the blog</h2>
+          <div class="post-grid">
+            <a class="card post-card" href="/blog/chatgpt-confidential-documents/">
+              <img src="/assets/blog/chatgpt-confidential-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>Can your company use ChatGPT with confidential documents? A practical guide for Finnish businesses</h3>
+                <p>Many employees already paste work documents into AI tools. What the GDPR, client contracts and NIS2 mean for that, what the business versions of ChatGPT and Copilot change, and when a private AI setup makes sense.</p>
+                <span class="more">Read article · 5 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/how-ai-answers-from-your-documents/">
+              <img src="/assets/blog/how-ai-answers-from-your-documents.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">Private AI</span>
+                <h3>How an AI assistant answers from your company&#x27;s documents (RAG, explained without jargon)</h3>
+                <p>Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.</p>
+                <span class="more">Read article · 4 min →</span>
+              </span>
+            </a>
+            <a class="card post-card" href="/blog/ai-built-app-wont-deploy/">
+              <img src="/assets/blog/ai-built-app-wont-deploy.svg" alt="" width="1200" height="630" loading="lazy" />
+              <span class="post-card-body">
+                <span class="tag">App rescue</span>
+                <h3>Your app built with Lovable, Bolt or Cursor won&#x27;t deploy? The 8 most common causes</h3>
+                <p>It worked in the preview, then the deploy failed. These are the eight problems we see most often when rescuing apps built with AI tools, how to spot each one, and how to fix it.</p>
+                <span class="more">Read article · 6 min →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Altivia Oy</span>
+        <span>Business ID 3548452-7 · <a href="mailto:contact@altivia.fi">contact@altivia.fi</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/fi/palvelut/" hreflang="fi" lang="fi">Suomeksi</a></span>
+      </div>
+    </footer>
+
+    <script>
+      // Outreach links carry ?ref=<code>. Keep it for the visit and add it to email subjects so replies show which message they came from.
+      (function () {
+        var ref = new URLSearchParams(location.search).get('ref');
+        try {
+          if (ref && /^[\w-]{1,40}$/.test(ref)) sessionStorage.setItem('ref', ref);
+          else ref = sessionStorage.getItem('ref');
+        } catch (e) {}
+        if (!ref || !/^[\w-]{1,40}$/.test(ref)) return;
+        document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+          a.href = a.href.replace(/subject=([^&]*)/, 'subject=$1%20%5B' + ref + '%5D');
+        });
+      })();
+    </script>
+  </body>
+</html>

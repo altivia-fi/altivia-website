@@ -1,0 +1,110 @@
+<!--
+{
+  "title": "How an AI assistant answers from your company's documents (RAG, explained without jargon)",
+  "short": "How AI answers from your own documents",
+  "description": "Retrieval-augmented generation is how an AI assistant answers from your files instead of making things up. What happens step by step, why answers come with sources, and what decides whether it works well.",
+  "summary": "A plain-language explanation of retrieval-augmented generation (RAG) for company documents: ingestion, chunking, embeddings and search, permission filtering, answer generation with citations, and the factors that decide answer quality (document quality, search, permissions, evaluation on real questions).",
+  "date": "2026-12-16",
+  "tag": "Private AI",
+  "keywords": ["RAG explained", "retrieval augmented generation", "AI on company documents", "enterprise search AI", "AI assistant with sources", "vector search"],
+  "image_alt": "Flow diagram of retrieval-augmented generation: company documents are split into passages and indexed; a question searches the index, the best passages pass a permission check, and the language model writes an answer citing document and page.",
+  "faq": [
+    ["Do I need to train an AI model on my documents?", "No. With retrieval-augmented generation the model isn't trained on your data at all. Your documents are indexed for search, and the relevant passages are given to the model with each question. Adding or removing a document takes effect immediately, which training can't do."],
+    ["Can the AI still make things up?", "It can, but much less often, and you can check. A well-built assistant is told to answer only from the passages it was given, to say when they don't contain the answer, and to cite its sources so people can open the original."],
+    ["Does it work in Finnish?", "Yes. Modern language models and multilingual search models handle Finnish well, and an assistant can answer a Finnish question from an English document or the other way round. Testing on your own Finnish documents is still important."],
+    ["What file types can it read?", "Typically PDF, Word, Excel, PowerPoint, text and web pages, from places such as SharePoint, Google Drive and network shares. Scanned PDFs need text recognition (OCR) first, and complex tables and drawings need extra care."]
+  ],
+  "cta": {
+    "title": "See it on your own documents",
+    "text": "Our €490 readiness assessment tests answer quality on a sample of your real documents and questions before you commit to anything bigger.",
+    "href": "/private-ai/",
+    "label": "See Private AI"
+  }
+}
+-->
+<div class="tldr">
+  <strong>In short</strong>
+  <ul>
+    <li>The AI isn't trained on your documents. It searches them for each question and writes an answer from what it finds.</li>
+    <li>That's why good assistants cite the document and page, and why new documents count straight away.</li>
+    <li>Answer quality depends more on search, document quality and permissions than on which AI model you pick.</li>
+  </ul>
+</div>
+
+<p>
+  Ask a general AI chatbot about your company's travel policy and it will confidently describe <em>a</em> travel
+  policy, just not yours. The technique that fixes this has an awkward name, retrieval-augmented generation or RAG,
+  but a simple idea: before answering, look it up.
+</p>
+
+<h2>The open-book exam</h2>
+<p>
+  Think of a language model as a very well-read new employee who has never seen your company's files. Training it
+  on your documents would be like making them memorise every file, which is expensive, slow, and they'd still
+  misremember. RAG instead gives them an open-book exam: for each question, someone fetches the few pages that
+  matter, and the employee answers from those pages and says where they found it.
+</p>
+
+<h2>What happens, step by step</h2>
+
+<h3>1. Your documents are prepared once (and kept up to date)</h3>
+<p>
+  The system reads your files from SharePoint, shared drives or wherever they live. It extracts the text, keeps
+  track of the title, page and who is allowed to open each file, and splits long documents into passages of a few
+  paragraphs each. When files change, it updates those passages.
+</p>
+
+<h3>2. Every passage is indexed for search</h3>
+<p>
+  Each passage is turned into an <em>embedding</em>: a list of numbers that captures its meaning, so that "annual
+  leave" and "vacation days" end up close together even though they share no words. Good systems combine this
+  meaning-based search with ordinary keyword search, which is better at product codes, names and exact terms.
+</p>
+
+<h3>3. A question finds the most relevant passages</h3>
+<p>
+  When someone asks a question, it's searched against the index the same way. The system picks the best
+  handful of passages, often re-ranking them with a second model that judges relevance more carefully.
+</p>
+
+<h3>4. Permissions are checked before the AI sees anything</h3>
+<p>
+  This step is easy to forget and critical to get right. Passages from documents the person isn't allowed to open
+  are removed <em>before</em> they're passed to the model. Otherwise the assistant becomes a way to read the
+  salary spreadsheet by asking nicely.
+</p>
+
+<h3>5. The model writes an answer, with sources</h3>
+<p>
+  The language model gets the question, the selected passages, and instructions: answer only from these passages,
+  say so if they don't contain the answer, and cite each source. The person sees the answer with links to the
+  exact documents and pages, so they can check.
+</p>
+
+<h2>What decides whether it works well</h2>
+<p>
+  When a document assistant gives poor answers, the cause is rarely the AI model. In our experience it's one of
+  these:
+</p>
+<ul>
+  <li><strong>The documents.</strong> Three versions of the same policy, scanned PDFs without text, and key facts that live only in people's heads. The assistant can't be better than its sources.</li>
+  <li><strong>The search.</strong> If the right passage isn't found, the best model in the world can't use it. Splitting, hybrid search and re-ranking matter more than most people expect.</li>
+  <li><strong>Tables and drawings.</strong> Price lists, specifications and technical drawings need special handling to be searchable.</li>
+  <li><strong>No measurement.</strong> "It seems good" isn't a test. Collect 50–100 real questions with known answers from your staff, and measure how many the assistant gets right before and after each change.</li>
+</ul>
+
+<h2>Where the data goes</h2>
+<p>
+  A RAG system has three parts that touch your data: the document store, the search index and the language model.
+  Each can run in an EU cloud region, on your own server, or a mix. For example, documents and index can stay on
+  your premises while questions go to a model in an EU region. We compare the options in <a
+  href="/blog/eu-cloud-vs-on-premise-ai/">EU cloud or your own server?</a>.
+</p>
+
+<h2>A realistic first project</h2>
+<p>
+  Don't start by indexing everything. Pick one department and one well-defined body of documents, such as quality
+  manuals, HR policies or product documentation, where people ask the same questions every week. Measure answer
+  quality on real questions, put it in front of a small group for a few weeks, and track how much time it saves.
+  That's the shape of our four-week <a href="/private-ai/">Private AI pilot</a>.
+</p>
