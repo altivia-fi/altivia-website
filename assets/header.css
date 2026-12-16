@@ -1,0 +1,678 @@
+/* The site header and menu, shared by every page (written by scripts/header.py).
+   It brings its own colours, so it looks the same on pages that use another
+   stylesheet, such as the app pages. */
+
+.top {
+  --bg: #ffffff;
+  --bg-soft: #f4f8fb;
+  --surface: #ffffff;
+  --border: #e3e9ee;
+  --text: #212121;
+  --muted: #5d6b73;
+  --blue: #0080c3;
+  --blue-ink: #006aa3;
+  --blue-soft: #e6f3fa;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .top {
+    --bg: #0d1217;
+    --bg-soft: #121a21;
+    --surface: #16202a;
+    --border: #243240;
+    --text: #eef3f6;
+    --muted: #a3b2bb;
+    --blue: #2e9fdc;
+    --blue-ink: #5cb8ea;
+    --blue-soft: #12293a;
+  }
+}
+
+:root[data-theme='dark'] .top {
+  --bg: #0d1217;
+  --bg-soft: #121a21;
+  --surface: #16202a;
+  --border: #243240;
+  --text: #eef3f6;
+  --muted: #a3b2bb;
+  --blue: #2e9fdc;
+  --blue-ink: #5cb8ea;
+  --blue-soft: #12293a;
+}
+
+.top .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* The Contact button, styled here so it doesn't depend on the page's own stylesheet. */
+.top .header-cta {
+  display: inline-block;
+  background: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.top .header-cta:hover {
+  filter: brightness(1.08);
+}
+
+/* Header */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo img {
+  height: 34px;
+  width: auto;
+}
+
+.logo span {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.top .header-cta {
+  flex: none;
+  color: #fff;
+}
+
+.top .button {
+  padding: 9px 18px;
+  font-size: 15px;
+}
+
+.nav a[aria-current='page'] {
+  color: var(--text);
+}
+
+/* Language switch: a small outlined toggle, set apart from the menu. */
+.lang-switch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lang-switch a,
+.lang-switch span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+}
+
+.lang-switch [aria-current] {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+
+/* Menu: inline on wide screens, a dropdown behind the menu button on small ones. */
+.nav a {
+  white-space: nowrap;
+}
+
+.nav[popover] {
+  position: static;
+  inset: auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  color: inherit;
+  background: none;
+}
+
+.menu-toggle {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.menu-toggle .close,
+.top:has(.nav:popover-open) .menu-toggle .bars {
+  display: none;
+}
+
+.top:has(.nav:popover-open) .menu-toggle .close {
+  display: inline;
+}
+
+@media (max-width: 1060px) {
+  .nav {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .top .header-cta {
+    margin-left: auto;
+  }
+
+  .nav[popover]:not(:popover-open) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .top .wrap {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .top .button {
+    padding: 8px 14px;
+  }
+
+  .lang-switch a,
+  .lang-switch span {
+    padding: 4px 7px;
+  }
+}
+
+@media (max-width: 440px) {
+  .top .logo span {
+    display: none;
+  }
+}
+
+.top .button {
+  white-space: nowrap;
+}
+
+/* The smallest phones: shrink the header controls so the longer Finnish
+   "Ota yhteyttä" button still fits. */
+@media (max-width: 360px) {
+  .top .wrap {
+    gap: 6px;
+  }
+
+  .top .button {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+
+  .top .theme-toggle,
+  .top .menu-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .top .menu-toggle {
+    padding: 7px;
+  }
+}
+
+/* Services dropdown in the header (built by scripts/header.py) */
+
+.nav-drop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.nav-drop:hover,
+.nav-drop.current {
+  color: var(--text);
+}
+
+.nav-drop svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+
+.top:has(.services-menu:popover-open) .nav-drop {
+  color: var(--text);
+}
+
+.top:has(.services-menu:popover-open) .nav-drop svg {
+  transform: rotate(180deg);
+}
+
+.services-menu:popover-open {
+  position: fixed;
+  inset: 76px auto auto 50%;
+  transform: translateX(-50%);
+  width: min(960px, calc(100vw - 40px));
+  margin: 0;
+  padding: 22px 22px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.16);
+  animation: menu-in 0.16s ease-out;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.services-menu-title {
+  display: none;
+}
+
+.services-menu-cols {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr;
+  gap: 8px 18px;
+}
+
+.services-menu-col > p {
+  margin: 0 0 6px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* One menu item: an icon beside a name and a one-line description. */
+.services-menu-col a,
+.nav-link {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 14px;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.services-menu-col a:hover,
+.services-menu-col a:focus-visible {
+  background: var(--bg-soft);
+}
+
+.m-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+
+.m-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.services-menu-col a.featured .m-icon {
+  background: var(--blue);
+  color: #fff;
+}
+
+.m-text strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.m-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.services-menu-col a[aria-current='page'] strong,
+.nav-link[aria-current='page'] strong {
+  color: var(--blue-ink);
+}
+
+.badge-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.services-menu-all {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--border);
+  color: var(--blue-ink) !important;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* On wide screens Projects and Blog are plain menu links, and the menu's own
+   contact button is hidden (the header has one). */
+.nav-more {
+  display: contents;
+}
+
+.nav-link {
+  display: inline;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  color: var(--text);
+}
+
+.nav-link .m-icon,
+.nav-link .m-desc,
+.menu-cta {
+  display: none;
+}
+
+.nav-link strong {
+  font: inherit;
+  color: inherit;
+}
+
+/* On small screens the menu is a full-height panel under the header: the
+   services in their groups with icons, Projects and Blog as two tiles, and a
+   large contact button at the bottom. */
+@media (max-width: 760px) {
+  html:has(.nav:popover-open) {
+    overflow: hidden;
+  }
+
+  .nav[popover]:popover-open {
+    position: fixed;
+    inset: 68px 0 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    animation: menu-in 0.18s ease-out;
+  }
+
+  .nav-drop {
+    display: none;
+  }
+
+  .nav .services-menu {
+    display: block;
+    position: static;
+    inset: auto;
+    transform: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+    animation: none;
+  }
+
+  .services-menu-cols {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .services-menu-col > p {
+    margin-bottom: 4px;
+    padding: 0 6px;
+  }
+
+  .services-menu-col a {
+    padding: 8px 6px;
+  }
+
+  .services-menu-col a.featured {
+    margin: 2px 0 4px;
+    padding: 12px;
+    background: var(--blue-soft);
+    border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  }
+
+  .m-text strong {
+    font-size: 16px;
+  }
+
+  .services-menu-all {
+    margin: 10px 0 0;
+    padding: 12px 6px 0;
+  }
+
+  .nav-more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .nav-link,
+  .nav-link .m-icon,
+  .nav-link .m-desc {
+    display: grid;
+  }
+
+  .nav-link {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-content: start;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .nav-link .m-desc {
+    display: block;
+  }
+
+  .nav .nav-link {
+    white-space: normal;
+  }
+
+  .nav-link strong {
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--text);
+  }
+
+  .nav-link[aria-current='page'] {
+    border-color: var(--blue);
+  }
+
+  .nav .menu-cta {
+    display: block;
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--blue);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .menu-cta strong {
+    display: block;
+    font-size: 17px;
+  }
+
+  .menu-cta span {
+    display: block;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+}
+
+
+/* Light/dark switch in the header */
+
+.theme-toggle {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Show the moon in light mode (switch to dark) and the sun in dark mode. */
+.theme-toggle .sun,
+:root[data-theme='dark'] .theme-toggle .moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-toggle .moon {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .theme-toggle .sun {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+}
